@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  invariants:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Audit Lean sources for zero sorry, admit, or custom axioms
+        run: |
+          if grep -rnE '\b(sorry|admit|axiom|unsafe|partial|implemented_by|native_decide)\b' lean/CosmicLossGeometry.lean lean/CosmicLossGeometry/; then
+            echo "Forbidden Lean keyword detected."
+            exit 1
+          fi
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Run float64 operator invariant verification
+        run: uv run python experiments/optimizers/exp0_invariants.py

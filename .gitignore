@@ -1,0 +1,33 @@
+# Python & virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Datasets & caches
+data/
+**/data/
+
+# Lean 4 build artifacts
+lean/.lake/
+
+# LaTeX build intermediates (keep main.pdf & compiled figures)
+paper/*.aux
+paper/*.bbl
+paper/*.bcf
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.run.xml
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/figures/*.aux
+paper/figures/*.log
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

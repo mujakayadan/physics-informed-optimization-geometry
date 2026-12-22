@@ -1,0 +1,21 @@
+[project]
+name = "physics-informed-optimization-geometry"
+version = "1.1.0"
+description = "Machine-checked Lean 4 invariants, symplectic-foliation dynamics, and multi-seed PyTorch benchmarks for physics-informed optimization geometry."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [
+    { name = "Muja Kayadan", email = "mujakayadan@outlook.com" },
+]
+dependencies = [
+    "matplotlib>=3.9.0",
+    "numpy>=2.0.0",
+    "pandas>=2.2.0",
+    "scipy>=1.14.0",
+    "torch>=2.5.0",
+    "torchvision>=0.20.0",
+]
+
+[tool.uv]
+package = false

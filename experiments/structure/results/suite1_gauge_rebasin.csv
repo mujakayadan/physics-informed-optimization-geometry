@@ -1,0 +1,16 @@
+setting,arm,seed,naive_max_loss_barrier,rebasin_max_loss_barrier,rebasin_max_acc_drop
+fmnist_mlp_lmc_rebasin_adamw,standard,42,1.4301863525390626,0.0,0.0048000000000000265
+fmnist_mlp_lmc_rebasin_adamw,standard,43,1.3018370895385742,0.0,0.0005699999999999594
+fmnist_mlp_lmc_rebasin_adamw,standard,44,1.2536278549194335,0.0,0.0029599999999999627
+fmnist_mlp_lmc_rebasin_adamw,standard,45,1.2564627410888671,0.0,0.0012700000000001044
+fmnist_mlp_lmc_rebasin_adamw,standard,46,1.2591357879638672,0.0,0.0018199999999999328
+fmnist_mlp_lmc_rebasin_adamw,balanced_neuron_covariant,42,1.5258794372558593,0.0,0.00772000000000006
+fmnist_mlp_lmc_rebasin_adamw,balanced_neuron_covariant,43,1.4188768005371095,0.0,0.00531999999999988
+fmnist_mlp_lmc_rebasin_adamw,balanced_neuron_covariant,44,1.4273985893249512,0.0,0.006400000000000072
+fmnist_mlp_lmc_rebasin_adamw,balanced_neuron_covariant,45,1.367864412689209,0.023768210601806672,0.01475000000000004
+fmnist_mlp_lmc_rebasin_adamw,balanced_neuron_covariant,46,1.4384125442504883,0.0,0.005620000000000069
+fmnist_mlp_lmc_rebasin_adamw,balanced_neuron_rms,42,1.3734708740234374,0.0,0.0
+fmnist_mlp_lmc_rebasin_adamw,balanced_neuron_rms,43,1.2202805755615234,0.0,0.0012499999999999734
+fmnist_mlp_lmc_rebasin_adamw,balanced_neuron_rms,44,1.2232700874328613,0.0,0.008279999999999954
+fmnist_mlp_lmc_rebasin_adamw,balanced_neuron_rms,45,1.1860003021240235,0.0,0.00039000000000000146
+fmnist_mlp_lmc_rebasin_adamw,balanced_neuron_rms,46,1.1375791893005371,0.0,0.005680000000000018
