@@ -1,0 +1,471 @@
+{
+  "config": {
+    "arm": "annealed",
+    "task": "radial",
+    "phase": "ring",
+    "seed": 72,
+    "speed": 0.0,
+    "options": {
+      "lr": 0.01,
+      "momentum": 0.95,
+      "center": "origin",
+      "max_gain": 2.0,
+      "total_steps": 600,
+      "strength": 1.0,
+      "target": "fixed",
+      "schedule": "cosine"
+    },
+    "code": {
+      "experiments\\optimizers\\orbital\\ring.py": "324e08b79cb6c86482e886106c8fc6bd287b4ef98eea8dc604feb1f0e1e2ed89",
+      "src\\orbital.py": "6357085b8d869f334faa98a0bbddb2606ccb2ea4025e92e7bd20cf57ee2333ea"
+    }
+  },
+  "hash": "c0b556f65829a7b582fbd91e46145c8d1059f672ebe5e64987bfdbf5edf8402c",
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.15.0+cu132",
+    "cuda": "13.2",
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "git": "44e8d57384b7405f3e0de9b8fa8a143f119cc190"
+  },
+  "initial_radius": 1.1597643554210664,
+  "metrics": {
+    "final_loss": 1.3515640357818896e-15,
+    "diverged": false,
+    "grad_evals": 600,
+    "absolute_angle": 0.0,
+    "low_loss_arc": 0.0,
+    "low_loss_steps": 478,
+    "final_J": 0.0
+  },
+  "trace": [
+    {
+      "step": 1,
+      "loss": 0.0949751446419713,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 11,
+      "loss": 0.06824645451455091,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 21,
+      "loss": 0.037505371532991334,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 31,
+      "loss": 0.01858726618443913,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 41,
+      "loss": 0.005681840211606759,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 51,
+      "loss": 0.0018675139418619453,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 61,
+      "loss": 6.920824314141785e-05,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 71,
+      "loss": 3.2629472323956357e-05,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 81,
+      "loss": 0.0003286124684124493,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 91,
+      "loss": 0.00044561227747448085,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 101,
+      "loss": 0.0004663247448967006,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 111,
+      "loss": 0.0003659273929744731,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 121,
+      "loss": 0.000243805771295031,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 131,
+      "loss": 0.00013844782240653674,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 141,
+      "loss": 6.685530585922698e-05,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 151,
+      "loss": 2.588474491274566e-05,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 161,
+      "loss": 7.37116256878233e-06,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 171,
+      "loss": 9.16926030491312e-07,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 181,
+      "loss": 3.029607754276395e-08,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 191,
+      "loss": 7.209894792157037e-07,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 201,
+      "loss": 1.3228518598864825e-06,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 211,
+      "loss": 1.4572389119556283e-06,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 221,
+      "loss": 1.2233614091093072e-06,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 231,
+      "loss": 8.527020960366645e-07,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 241,
+      "loss": 5.065522748516521e-07,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 251,
+      "loss": 2.562245485398457e-07,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 261,
+      "loss": 1.0690715954990315e-07,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 271,
+      "loss": 3.369709131576673e-08,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 281,
+      "loss": 5.969256115954399e-09,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 291,
+      "loss": 2.6464653108491587e-11,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 301,
+      "loss": 1.4948944090960026e-09,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 311,
+      "loss": 3.669620785199212e-09,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 321,
+      "loss": 4.489604640280118e-09,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 331,
+      "loss": 4.022712554105316e-09,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 341,
+      "loss": 2.943991264910419e-09,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 351,
+      "loss": 1.8284474387091878e-09,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 361,
+      "loss": 9.69694689041712e-10,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 371,
+      "loss": 4.298596590706743e-10,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 381,
+      "loss": 1.489877025897648e-10,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 391,
+      "loss": 3.3043062375293485e-11,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 401,
+      "loss": 1.551128207504886e-12,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 411,
+      "loss": 2.524105589472078e-12,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 421,
+      "loss": 9.669508879412982e-12,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 431,
+      "loss": 1.3511594546605668e-11,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 441,
+      "loss": 1.30153259202716e-11,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 451,
+      "loss": 1.0031812373453757e-11,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 461,
+      "loss": 6.516915059187681e-12,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 471,
+      "loss": 3.6182275174676423e-12,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 481,
+      "loss": 1.694957584800988e-12,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 491,
+      "loss": 6.373000196287167e-13,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 501,
+      "loss": 1.6676456657771251e-13,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 511,
+      "loss": 1.6813120038479745e-14,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 521,
+      "loss": 2.659119627527831e-15,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 531,
+      "loss": 2.3828562995073293e-14,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 541,
+      "loss": 3.952820879371109e-14,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 551,
+      "loss": 4.137605381831199e-14,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 561,
+      "loss": 3.372068966891048e-14,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 571,
+      "loss": 2.2937231125397968e-14,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 581,
+      "loss": 1.3318903613020483e-14,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 591,
+      "loss": 6.5682668023755334e-15,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    },
+    {
+      "step": 600,
+      "loss": 1.3515640357818896e-15,
+      "angle": 0.0,
+      "J": 0.0,
+      "low_loss_arc": 0.0
+    }
+  ]
+}

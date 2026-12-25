@@ -1,0 +1,32 @@
+\documentclass[tikz,border=8pt,10pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\definecolor{ink}{HTML}{16344D}
+\definecolor{sea}{HTML}{007C78}
+\definecolor{rust}{HTML}{AC4924}
+\begin{document}
+\begin{tikzpicture}[font=\small\sffamily,x=5.47cm,y=.53cm]
+\draw[gray,dashed] (0,-.55)--(0,8.7);
+\node[below] at (-0.75,-.65){-0.75};
+\node[below] at (-0.375,-.65){-0.38};
+\node[below] at (0,-.65){0.00};
+\node[below] at (0.375,-.65){0.38};
+\node[below] at (0.75,-.65){0.75};
+\node[anchor=east] at (-0.75,8){CIFAR-10 / AdamW};
+\draw[thick,sea] (-0.1365,8)--(0.2845,8);\fill[sea] (0.0740,8) circle (2.2pt);
+\node[anchor=east] at (-0.75,7){OrbitalAdamW};
+\draw[thick,sea] (-0.1392,7)--(0.4112,7);\fill[sea] (0.1360,7) circle (2.2pt);
+\node[anchor=east] at (-0.75,6){Projection};
+\draw[thick,sea] (-0.0593,6)--(0.4153,6);\fill[sea] (0.1780,6) circle (2.2pt);
+\node[anchor=east] at (-0.75,5){Rotation};
+\draw[thick,sea] (-0.2829,5)--(0.6829,5);\fill[sea] (0.2000,5) circle (2.2pt);
+\node[anchor=east] at (-0.75,3){Fashion / AdamW};
+\draw[thick,rust] (-0.3592,3)--(0.3952,3);\fill[rust] (0.0180,3) circle (2.2pt);
+\node[anchor=east] at (-0.75,2){OrbitalAdamW};
+\draw[thick,rust] (-0.1963,2)--(0.1563,2);\fill[rust] (-0.0200,2) circle (2.2pt);
+\node[anchor=east] at (-0.75,1){Projection};
+\draw[thick,rust] (-0.3331,1)--(0.3251,1);\fill[rust] (-0.0040,1) circle (2.2pt);
+\node[anchor=east] at (-0.75,0){Rotation};
+\draw[thick,rust] (-0.4353,0)--(0.4473,0);\fill[rust] (0.0060,0) circle (2.2pt);
+\end{tikzpicture}
+\end{document}

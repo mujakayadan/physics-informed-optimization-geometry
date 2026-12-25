@@ -1,0 +1,194 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,booktabs,xcolor}
+\usepackage[font=small,labelfont=bf,skip=5pt,hypcap=false]{caption}
+\definecolor{navy}{HTML}{17324D}
+\definecolor{teal}{HTML}{007366}
+\usepackage[colorlinks=true,linkcolor=navy,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={When Angular Momentum Helps and Hurts Optimization},pdfauthor={Muja Kayadan}}
+\setlength{\textwidth}{6.85in}
+\setlength{\textheight}{9.4in}
+\setlength{\oddsidemargin}{-.175in}
+\setlength{\topmargin}{-.63in}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\J}{\mathcal{J}}
+\newcommand{\fig}[3]{\begin{center}\includegraphics[width=#2\linewidth]{figures/#1.pdf}
+\captionof{figure}{#3}\end{center}}
+\raggedbottom
+\begin{document}
+\noindent{\small\sffamily\color{teal}\textbf{OPTIMIZATION GEOMETRY}\hfill Research manuscript}
+\par\noindent\rule{\linewidth}{.55pt}
+\par\noindent{\huge\bfseries\color{navy}When Angular Momentum Helps\\and Hurts Optimization\par}
+\vspace{4pt}
+\noindent{\Large A Geometric and Empirical Investigation}\par
+\vspace{6pt}\noindent{\large Muja Kayadan}\par
+\begin{abstract}
+We test whether feeding back the magnitude of angular momentum about a moving reference improves neural optimization. A machine-checked law separates torque, damping, tangential gain and center motion. On a ring of minima, a fixed budget sustained low-loss travel after a transverse impulse, but a constant gain achieved comparable motion. A dramatic mean endpoint gain on coupled Rosenbrock depended on one seed and survived a length-only control. In five paired CIFAR-10 runs, the orbital correction changed test accuracy by $-0.074$ percentage points (95\% interval $[-0.581,0.433]$) and increased time by a factor of 2.61. These results support angular momentum as a diagnostic of motion and favor ordinary AdamW for the workloads tested.
+\end{abstract}
+\section{Which motion reduces loss?}
+Consider two points that reach the same training loss, one after traveling around a valley and the other after crossing it directly. A useful optimizer might preserve motion along connected minima while suppressing oscillations across the valley. Computing the tangent to a sphere around an estimated center is cheap. Whether this direction follows a level set is an empirical question. In particular, $\nabla L^\top u_\perp$ can have either sign.
+
+This study asks three related questions. What does ordinary momentum already preserve? Can a lagged angular budget change the trajectory in a useful way? Can a simpler change in step length explain the same effect? We use identities in real arithmetic, numerical stress tests and paired experiments to answer each at its appropriate level of evidence.
+\fig{fig1_geometry}{.86}{Identical initial point on Rosenbrock, seed 0. Open circles and diamonds mark the start and end of 1,000 updates. The last panel shows the observed losses. The trajectories illustrate the experiment and are separate from the full-horizon comparison.}
+\clearpage
+\input{related}
+\section{Angular momentum relative to an estimated center}
+Let $x,c,v,g$ denote parameters, center, velocity and gradient in a single real Euclidean block. Put $r=x-c$, $R=\|r\|$ and $a\wedge b=ab^\top-ba^\top$. The bivector $M=r\wedge v$ records the oriented plane. Its scalar magnitude discards orientation. Expanding the sum of squared entries yields
+\begin{equation}
+\J^2=\tfrac12\|M\|_F^2=R^2\|v\|^2-(r^\top v)^2=R^2\|v_\perp\|^2.
+\end{equation}
+Here $v_\perp=v-(e^\top v)e$ with $e=r/R$ for $R>0$. The same projector splits the gradient. We use the norm of the residual to avoid subtracting two large squared terms. Each block uses linear work and storage without forming $M$.
+
+For unit mass, $\dot x=v$, $\dot v=-g-\gamma v$ and center speed $s=\dot c$, the absolute and relative momenta satisfy
+\begin{align}
+\dot M &=-r\wedge g-\gamma M-s\wedge v,\\
+\tfrac{d}{dt}[r\wedge(v-s)] &=-r\wedge(g+\gamma s+\dot s)-\gamma r\wedge(v-s).
+\end{align}
+The second line assumes differentiable center speed. A central potential removes $r\wedge g$, leaving transport and damping. An EMA of parameters has no reason to follow the motion of a physical center of force.
+
+\paragraph{Discrete law.}
+For heavy ball $u=\beta v-\eta g$, let the new displacement be $w=a u_r+b u_\perp$. Advance $x'=x+w$ and update the center by $c'=q c+(1-q)x'$. Since $r'=q(r+w)$ and the radial component has zero wedge with $r$,
+\begin{equation}
+\boxed{\quad r'\wedge w=q b\,(\beta M-\eta\,r\wedge g).\quad}
+\end{equation}
+The radial gain affects later gradients, despite dropping out of this identity. For arbitrary center increments $d$ and $w=u$, the correction to the fixed-center law is $-d\wedge u$. These formulas distinguish proposal control from transport of an observed trajectory.
+\clearpage
+\section{Conservation, decay and control}
+\paragraph{Why persistence can hurt.}
+If $\|v\|\le B$ and $\J\ge j>0$, then $R\ge j/B$. A bounded-speed orbit can approach its center only if its angular magnitude vanishes. Conversely $\J=0$ permits a stationary point at any radius. For a fixed center and conservative unit-mass central force, energy decomposes as $\dot R^2/2+V(R)+\J^2/(2R^2)$. The last term is a centrifugal barrier at constant $\J$. Damping, learned coordinates and general gradients invalidate the constant-energy argument. The inequality survives without it.
+
+\paragraph{Integration versus steering.}
+Radial kicks and free drifts preserve the wedge separately. Velocity Verlet composes two half kicks around a drift. Multiplying velocity by $\sqrt{\beta}$ on both sides contracts the bivector by $\beta$ under radial forces. More generally $(r',v')=(ar+bv,cr+dv)$ multiplies $M$ by $ad-bc$. A velocity-only Cayley rotation preserves speed, yet can turn a radial vector into a tangential one. The distinction matters even for exactly orthogonal numerical updates.
+\fig{fig4_conservation}{.87}{Measured oscillator trajectories with $x_0=(1,0)$, $v_0=(0,0.4)$ and $h=0.08$. Damping retains 0.98 per step. Fixed and annealed feedback use a target of 0.4 and a twofold gain ceiling. Only the initialized transverse impulse supplies angular motion here.}
+\paragraph{Numerical check.}
+After 1,000 steps the damped radius was $2.25\times10^{-5}$, compared with $0.631$ under a fixed target and $0.258$ with cosine blending. The fixed radius is close to the minimizer $\sqrt{0.4}$ of the harmonic effective potential. Leapfrog retained $\J=0.4$ to within $10^{-12}$ relative error. Forward Euler amplified it to about 236. These are deterministic probes of a specified initial state.
+\paragraph{Formal scope.}
+Thirty Lean theorems in \texttt{CosmicLossGeometry.Orbital} include the Gram identity, continuous torque laws, absolute and relative discrete transport, the EMA recurrence, coordinate covariance, orthogonality, gain bounds, central leapfrog and the radius obstruction. The complete 87-theorem build uses only standard foundations. AdamW arithmetic, the physical interpretation and empirical outcomes lie outside these proofs.
+\clearpage
+\section{Regulating an AdamW proposal}
+Let $D=\operatorname{diag}(\sqrt{\hat s}+\epsilon)$ and let $u=-D^{-1}\hat m$ denote the bias-corrected Adam direction. The primary controller measures $A_t=R_t\|u_{\perp,t}\|$ and stores a scalar budget $B_t$ per parameter tensor. On a valid step,
+\begin{align}
+b_t &=1+\lambda_t\big[\min(2,\rho B_{t-1}/A_t)-1\big],
+& B_t &= b_t A_t,\\
+z_t &= u_{r,t}+b_tu_{\perp,t},
+& x_{t+1}&=(1-\eta_t\omega)x_t+\eta_t z_t.
+\end{align}
+We initialize the target at the first valid raw magnitude and leave degenerate proposals unchanged. The center starts at $x_0$, with $q=0.95$, $\rho=0.99$ and $\lambda_t=0.125[1+\cos(\pi t/(T-1))]$. A disabled controller uses the ordinary AdamW update. The applied displacement $\Delta x$ has $r'\wedge\Delta x=q\eta_t(r\wedge z_t-\omega r\wedge c)$. Thus a normalized budget can persist as the learning rate shrinks. Weight decay exerts torque unless $r\wedge c=0$.
+\fig{fig2_angular}{.94}{A measured update on Rosenbrock and the first 100 steps. The dashed center path is the EMA. The plotted angular magnitude uses the actual displacement, and torque uses the unscaled loss gradient.}
+\paragraph{Mechanism controls.}
+Without clipping, the decay rule is a scalar filter $B_t=(1-\lambda_t)A_t+\lambda_t\rho B_{t-1}$. At constant input and initial strength the steady ratio is $0.75/0.7525\approx0.9967$. The adaptive alternative replaces the target by $(1-\rho)A_t+\rho B_{t-1}$, giving ordinary exponential smoothing for constant strength. Length-only control uses $\|z\|u/\|u\|$. Direction-only control uses $\|u\|z/\|z\|$. Both use the same local proposal and proposed gain on their respective trajectories. Other arms move control before diagonal scaling or compute it on $(D^{1/2}r,-D^{-1/2}\hat m)$ before mapping back. This metric changes over training.
+
+\paragraph{What changes the direction?}
+For fixed gains and a radial unit vector $e$, the map is $bI+(a-b)ee^\top$. Thus constant radial and tangent gains implement a scaled projection. The angular variant sets the tangent gain from the current proposal and the previous scalar budget. A stationary isotropic problem initialized at rest supplies no transverse component. The controller then has nothing to amplify. This motivates an experiment with a controlled transverse impulse and an explicit constant-gain comparator.
+\clearpage
+\section{Experiments and statistical design}
+\paragraph{Reference.}
+We executed the published optimizer suites at revision \texttt{44e8d57} with each original seed separately on an RTX 5070, PyTorch 2.15.0+cu132. CPU float64 runs retain original starts, rates, step caps, thresholds and divergence rules. The three 15-epoch CIFAR-10 seeds used the original ResNet-9, batches of 512, per-image crops and flips, BF16 autocast, TF32, cuDNN benchmarking and cosine schedules. The historical evaluator calls the official test set validation. The official test partition was used for historical replication and frozen evaluation only. Independent tuning uses a fixed 10\% holdout from the training partition.
+\paragraph{Design.}
+The screening grid varies a single setting at a time for 750 steps, using two tuning seeds. For each of four methods, a separate search tests four learning-rate multipliers on two seeds using the full original horizons. We rank by summed log endpoint loss with a penalty on failure. We also repeat the fixed-rate comparison after translating, rotating, permuting or rescaling the same coupled objective. A follow-up study tests sensitivity to $\pm1\%$ rate perturbations on ten new starts. It was motivated by the initial results.
+\fig{fig3_landscapes}{.79}{Seed 0 paths for the EMA controller on two-dimensional landscapes. Contours and surfaces show the same runs. Heights use $\log_{10}(1+L)$ and shading is scaled separately. The saddle illustration uses one block of the full objective.}
+\paragraph{Inference.}
+The unit of analysis is a seed pair, with orbital minus reference differences. Intervals are two-sided Student intervals for the mean difference. Exact sign flips assume exchangeability and have minimum two-sided $p=0.0625$ with five pairs. We specify CIFAR-10 test accuracy as primary and treat all other analyses as exploratory. We report failures separately and do not claim simultaneous coverage.
+\clearpage
+\section{Reproduction and synthetic results}
+The 25 Langevin, 195 ravine and 200 quadratic runs reproduced all archived non-time fields within $10^{-14}$ absolute or $10^{-10}$ relative tolerance. All 33 CIFAR-10 divergence flags matched, including three failures of the high-gain explicit method. GPU trajectories differed. Mean accuracy was 86.70\% for AdamW against 86.78\% archived and 86.83\% for annealed Magnetic-AdamW against 86.92\%. The 0.28-point archived advantage of gradient-aligned Cayley over heavy ball reversed to a 0.39-point deficit. Unfixed kernel choices and finite precision limit exact replication. These runs do not isolate the cause of the differences.
+
+\begin{center}
+\small
+\captionof{table}{Original synthetic starts. Mean capped first-hit steps and mean endpoint losses over five seeds. A small endpoint need not imply a short hitting time.}
+\begin{tabular}{lrrrrrr}\toprule
+&\multicolumn{2}{c}{Rosenbrock 2D}&\multicolumn{2}{c}{Rosenbrock 10D}&\multicolumn{2}{c}{Saddle 10D}\\
+Method&Steps&Loss&Steps&Loss&Steps&Loss\\\midrule
+Heavy ball &830.6&$1.61\,10^{-12}$&818.8&$2.03\,10^{-13}$&273.2&$1.19\,10^{-30}$\\
+Angular HB &860.8&$1.88\,10^{-12}$&796.4&$1.66\,10^{-13}$&279.4&$1.07\,10^{-30}$\\
+AdamW &1565.4&$4.56\,10^{-6}$&2104.0&$3.64\,10^{-4}$&81.0&$5.03\,10^{-3}$\\
+Orbital &1583.4&$6.59\,10^{-6}$&2106.6&$6.27\,10^{-11}$&105.8&$5.99\,10^{-4}$\\
+Length only &1577.8&$4.63\,10^{-6}$&2104.2&$5.28\,10^{-11}$&82.8&$1.65\,10^{-4}$\\
+Direction only &1569.0&$1.73\,10^{-4}$&2106.6&$6.18\,10^{-11}$&104.4&$4.48\,10^{-5}$\\
+\bottomrule\end{tabular}
+\end{center}
+\paragraph{Sensitivity to a single endpoint.}
+On coupled Rosenbrock, one AdamW trajectory reached $1.13\times10^{-14}$ loss at the pre-update check 3,422 but finished near $1.82\times10^{-3}$. The other four AdamW endpoints were smaller than their orbital counterparts. The length-only control also avoided this spike. A large reduction in mean final loss therefore provides weak evidence for an angular mechanism.
+\fig{fig5-stability}{.87}{A shows median loss with interquartile shading. B shows individual hits and mean with 95\% intervals. Misses take the cap. C and D are descriptive two-seed learning-rate sweeps, with failed runs charged the cap.}
+\clearpage
+\section{Independent checks and neural training}
+In ten fresh coupled starts at the reference rate, the first-hit means were 2,328.3 steps for AdamW and 2,335.8 for the orbital arm. The corresponding endpoint means were $4.45\times10^{-4}$ and $1.66\times10^{-4}$. With a 1\% lower rate the ordering reversed. Length alone had the smallest mean endpoint among the four controls at all three rates. On the saddle at the reference rate, orbital runs spent 50.1\% of the last 100 checks below target, against 78.1\% for AdamW.
+
+In 20 additional paired starts, angular heavy ball hit 19 targets against 17 for heavy ball. The mean difference was $-283.3$ capped steps, with a paired median of $-17.5$ and a 95\% interval of $[-671,104]$. Increasing the base rate by 5\% reached 19 targets and the length-only control reached 20. Of five exact sign-flip comparisons to heavy ball, only the rate increase survived Holm adjustment ($p<0.001$, angular $p=0.078$).
+
+\paragraph{Neural protocol.}
+Two candidate learning rates per method were scored for five epochs on two tuning seeds each for CIFAR-10 and Fashion-MNIST, then frozen for five new seeds. The same 90\% training subset was used for each arm. Confirmation used 15 epochs on CIFAR-10 and six on Fashion-MNIST. The reference rate and half that rate were 0.002 and 0.001 for CIFAR-10, 0.0015 and 0.00075 for Fashion-MNIST. No orbital setting was selected using the official test partition. A difference of half a percentage point was the prespecified practical threshold for further investigation, subject to cost.
+
+CIFAR-10 test accuracy was $86.312\pm0.430$\% for AdamW and $86.238\pm0.378$\% with feedback (sample SD). Paired changes were $-0.66,-0.02,+0.24,-0.28,+0.35$ percentage points ($p=0.688$, sign flips). The interval on the mean excludes the specified positive threshold under the Student model. It does not establish equivalence.
+\fig{fig6-neural}{.88}{CIFAR-10 confirmation. Lines join the same seeds. Horizontal markers are means. The gap is unaugmented training minus test accuracy. Curvature is a signed dominant Hessian eigenvalue estimate from 12 power iterations on 256 validation examples. Training time includes validation and excludes final scoring and curvature estimation.}
+Fashion-MNIST changed by $+0.094$ points $[-0.142,0.330]$. Both methods selected the full base rate on both datasets. All 20 confirmation runs completed. A separate two-seed Fashion screen showed small changes even with feedback disabled. Small accuracy gaps are sensitive to the arithmetic and execution path.
+\clearpage
+\section{Computation and transfer}
+\paragraph{Cost of geometry.}
+With $2^{20}$ FP32 coordinates in one tensor, eager optimizer-only steps took 0.342 ms for AdamW and 1.306 ms with feedback. The paired excess was 0.963 ms [0.878, 1.049]. For eight tensors it rose to 10.038 ms [9.610, 10.466]. Each of five trials used six warm-up and 20 timed steps. Persistent CUDA state grew from 8 to 12 MiB plus one scalar per block. Both rules have linear complexity. Multiple reductions per tensor and host dispatch make the constant factor substantial.
+\fig{fig7-tradeoffs}{.91}{Observed trade-offs. A shows seed results and mean diamonds. B uses median loss and mean CPU time. C and D describe a single 1,000-step diagnostic trajectory per method, with a common EMA reference and peak loss relative to its initial value. The length-only arm appears only in B.}
+By the time AdamW finished 15 CIFAR epochs (mean 18.68 s), the orbital runs had completed five, averaging 77.31\% validation accuracy versus 87.01\%. This comparison uses the latest complete epoch within each paired budget and the original schedules. Equal-epoch orbital training took 48.69 s. The paired excess was 30.01 s [27.91, 32.12].
+
+Two one-block Transformers used width 64 and four heads. On \href{https://github.com/karpathy/char-rnn/tree/370cbcd448eb7daf32f21a6be560b70e0b33c4e3/data/tinyshakespeare}{Tiny Shakespeare}, the change was $+0.000049$ nats per character $[-0.000111,0.000209]$. On \href{https://doi.org/10.24432/C57604}{UCI Sentiment Labelled Sentences} (\href{https://doi.org/10.1145/2783258.2783380}{Kotzias et al.}), accuracy changed by $-0.067$ points $[-0.416,0.282]$. Both comparisons used five pairs at an initial rate of 0.002 with cosine decay.
+
+A six-epoch CIFAR-100 transfer to ResNet-18 used a $3\times3$ stem, no initial max pooling, batch size 256 and an initial rate of 0.002 with cosine decay. Mean test accuracy changed from 52.174\% to 52.256\% (difference $+0.082$ points $[-0.362,0.526]$). Mean time rose from 30.18 to 66.00 s. All 30 transfer runs finished.
+\clearpage
+\section{Interpretation and limitations}
+\paragraph{When exploration is measurable.}
+For the Mexican hat $(\|x\|^2-1)^2$, we drew ten radii from $[1.1,1.4)$, placed the center at the origin and counted angular distance only when both endpoints of a step had loss below or equal to $10^{-4}$. All radial starts stayed radial. Adding initial tangential speed 0.01 changed the outcome. In 600 steps with damping 0.95 the mean low-loss arc was 0.0004 radians with ordinary momentum, 5.47 with a fixed budget, and 4.20 with cosine blending. The fixed rule maintained mean endpoint loss $1.30\times10^{-5}$, compared with $1.69\times10^{-11}$ for annealing. A constant tangent gain of $1/0.95$ traveled 5.74 radians. Under the central-force law it cancels damping exactly at a fixed center, explaining why the gain alone suffices here. The fixed budget initializes after the first damped kick and so retains $0.95\J_0$, whereas the gain arm retains $\J_0$.
+
+\fig{fig8-ring}{.88}{Ten paired initial radii with an imposed tangential impulse. Curves show medians and bands show the interquartile range. The dotted line marks the loss threshold for angular travel. No method generated sideways motion from a purely radial start.}
+
+\paragraph{What the experiments support.}
+The useful distinction is between motion around a specified center and descent on the objective. Area control can preserve motion supplied from outside, and persistent area can block radial convergence. Neither fact implies a benefit in a trained network. Given the measured overhead, the practical choice here is AdamW. Future tests should identify an actual loss symmetry, measure progress along its orbit, and compare a fused implementation with a direct tangent gain before attributing any gain to angular feedback.
+\paragraph{Parameterization.}
+Translating both $x$ and $c$ preserves $r$, but weight decay toward zero breaks this symmetry. An orthogonal change of coordinates maps $M$ to $QMQ^\top$. Coordinatewise Adam scaling does not generally commute with $Q$. A permutation within a tensor is special because it simply reorders moments. A positive rescaling of one ReLU layer coupled with the reciprocal rescaling of the next can preserve the network function while changing Euclidean radii. Tensor boundaries also determine which directions interact. The controlled quantity should therefore be interpreted as a statistic of a chosen parameterization.
+
+\paragraph{Scope of the evidence.}
+Synthetic endpoints near floating-point precision, capped hitting times, repeated starts under transformations and small neural seed counts all limit inference. The short transfer tasks test early optimization at fixed budgets. They cannot resolve long-horizon convergence, rare failures or generalization to larger language models. The independent seeds sample initializations and minibatch orders on a fixed split. They do not resample the data population. A successful run indicates a finite outcome under its stated criterion. The mean is conditional where a method diverges.
+
+\paragraph{Reproducibility.}
+The accompanying implementation provides \texttt{src/orbital.py}, 24 numerical tests, the Lean module, experimental scripts and per-seed records under \texttt{experiments/optimizers/orbital}. The protocol and evidence ledger accompany the manuscript. The logs retain individual failures, source digests, hardware, configuration, time, trajectories and paired summaries. Code uses the locked environment of the \href{https://github.com/mujakayadan/physics-informed-optimization-geometry/tree/44e8d57384b7405f3e0de9b8fa8a143f119cc190}{reference implementation}. Linked papers identify the prior results used here.
+
+\clearpage
+\section*{References}
+\small
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+Bhatt, A., Floyd, D., and Moore, B. (2016). Second order conformal symplectic schemes for damped Hamiltonian systems. \href{https://doi.org/10.1007/s10915-015-0062-z}{Journal of Scientific Computing, doi:10.1007/s10915-015-0062-z}.
+
+Chen, H., Yuan, J., and Zhang, H. (2026). Decoupled orthogonal dynamics. Regularization for deep network optimizers. \href{https://arxiv.org/abs/2602.05136}{arXiv:2602.05136}.
+
+Fran\c{c}a, G., Sulam, J., Robinson, D. P., and Vidal, R. (2019). Conformal symplectic and relativistic optimization. \href{https://arxiv.org/abs/1903.04100}{arXiv:1903.04100}.
+
+Heo, B., Chun, S., Oh, S. J., Han, D., Yun, S., Kim, G., Uh, Y., and Ha, J.-W. (2020). AdamP. Slowing down the slowdown for momentum optimizers on scale-invariant weights. \href{https://arxiv.org/abs/2006.08217}{arXiv:2006.08217}.
+
+Kayadan, M. (2026). Physics-informed optimization geometry. Machine-checked invariants, symplectic-foliation dynamics, and empirical benchmarks. \href{https://doi.org/10.5281/zenodo.25541331}{Zenodo, doi:10.5281/zenodo.25541331}.
+
+Kosson, A., Messmer, B., and Jaggi, M. (2023). Rotational equilibrium. How weight decay balances learning across neural networks. \href{https://arxiv.org/abs/2305.17212}{arXiv:2305.17212}.
+
+Kotzias, D., Denil, M., de Freitas, N., and Smyth, P. (2015). From group to individual labels using deep features. \href{https://doi.org/10.1145/2783258.2783380}{KDD, doi:10.1145/2783258.2783380}.
+
+Loshchilov, I., and Hutter, F. (2017). Decoupled weight decay regularization. \href{https://arxiv.org/abs/1711.05101}{arXiv:1711.05101}.
+
+Marcotte, S., Gribonval, R., and Peyr\'e, G. (2024). Keep the momentum. Conservation laws beyond Euclidean gradient flows. \href{https://arxiv.org/abs/2405.12888}{arXiv:2405.12888}.
+
+Silverstein, E., Kunin, D., and Shyam, V. (2026). Symmetry breaking in Transformers for efficient and interpretable training. \href{https://arxiv.org/abs/2601.22257}{arXiv:2601.22257}.
+
+Tanaka, H., and Kunin, D. (2021). Noether's learning dynamics. Role of symmetry breaking in neural networks. \href{https://arxiv.org/abs/2105.02716}{arXiv:2105.02716}.
+
+Xu, G., Qu, B., Sun, Q., and Zhuo, C. (2026). RODE. A radial-orthogonal decoupled engine for optimization. \href{https://arxiv.org/abs/2608.21024}{arXiv:2608.21024}.
+
+\section*{Reproduction checks}
+In the archived six-epoch stress tests, 38 of 120 Fashion-MNIST runs and 9 of 90 CIFAR-10 runs diverged. Repeating one seed at a time changed five and six classifications, respectively. Replaying the original arm order changed two and three relative to the archive. Fashion clipping at $8\times$ failed on one seed in both the archive and ordered replay, but the seed changed. FLASO completed all three $8\times$ runs per task in both repeats. These comparisons reuse seeds. They cannot establish a precise failure probability.
+
+In the separate metric-recovery suite, the published entry point with default threading reproduced all 735 non-time fields within tolerance. Single-threaded execution with separate seeds changed 47 fields without changing any failure decisions.
+\section*{Data and evidence}
+The image benchmarks use \href{https://www.cs.toronto.edu/~kriz/cifar.html}{CIFAR-10 and CIFAR-100} and \href{https://arxiv.org/abs/1708.07747}{Fashion-MNIST}. Text runs use a contiguous 80/10/10 split of Tiny Shakespeare and a fixed deduplicated split of \href{https://doi.org/10.24432/C57604}{Sentiment Labelled Sentences} (D. Kotzias, UCI, CC BY 4.0). We use a training-only vocabulary for sentiment. The character benchmark has 111,488 scored test positions and the classification split has 298 test sentences.
+
+Each record identifies its source files and configuration. The archive includes all individual trajectories at the indicated sampling intervals, paired differences, summary tables and the controlled oscillator experiment. Input datasets are retrieved separately. No claim of repository publication or priority is made.
+\end{document}

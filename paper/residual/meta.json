@@ -1,0 +1,23 @@
+{
+  "slug": "cross-minibatch-residual-steering",
+  "title": "Can a second minibatch steer the residual of an AdamW step?",
+  "subtitle": "First-order preservation and transfer to unseen examples",
+  "date": "2026-12-23",
+  "tags": [
+    "Optimization",
+    "Residual steering",
+    "Generalization",
+    "Lean 4"
+  ],
+  "authors": [
+    "Muja Kayadan"
+  ],
+  "repoUrl": "https://github.com/mujakayadan/physics-informed-optimization-geometry",
+  "bibtexKey": "kayadan2026crossminibatchresidualsteering",
+  "texFile": "manuscript.tex",
+  "pdfFile": "manuscript.pdf",
+  "figureAlt": [
+    "Two overlapping disks show how the guided and reflected steps satisfy the same movement budgets while the radial alternative travels less.",
+    "As the reference batch grows from 16 to 1,024 examples, the reference slope gain falls while the held-out gain rises toward it."
+  ]
+}

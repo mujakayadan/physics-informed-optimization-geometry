@@ -1,0 +1,20 @@
+\documentclass[tikz,border=8pt,11pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\definecolor{ink}{HTML}{16344D}
+\definecolor{sea}{HTML}{007C78}
+\definecolor{rust}{HTML}{AC4924}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\node[draw=ink,rounded corners,align=center,minimum height=1.05cm] (a) at (0,0) {AdamW\\proposal};
+\foreach \y/\name/\label/\c in {0.72/b/Base/ink,-0.72/c/Corrected/sea}{
+\node[draw=\c,text=\c,minimum width=2cm,minimum height=.75cm] (\name) at (3,\y){\label};
+\draw[->,\c] (a.east)--(\name.west);
+\foreach \j in {1,2,3}{
+\draw[->,\c] (3.95+\j*1.35-1.3,\y)--(4.75+\j*1.35-1.3,\y);
+\node[draw=\c,circle,inner sep=2pt,text=\c] at (5.0+\j*1.35-1.3,\y){\j};}
+\draw[->,\c] (8.05,\y)--(8.8,\y);
+\node[anchor=west,text=\c] at (8.8,\y){Loss on C};}
+\node[ink] at (6.35,1.36){Same three future batches};
+\end{tikzpicture}
+\end{document}

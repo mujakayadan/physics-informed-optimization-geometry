@@ -1,0 +1,22 @@
+{
+  "slug": "continuation-aware-steering",
+  "title": "Will a residual correction still help after three AdamW updates?",
+  "subtitle": "Forecasting held-out gains with paired training trajectories",
+  "date": "2026-12-25",
+  "tags": [
+    "Optimization",
+    "Forecasting",
+    "Generalization",
+    "Lean 4"
+  ],
+  "authors": [
+    "Muja Kayadan"
+  ],
+  "repoUrl": "https://github.com/mujakayadan/physics-informed-optimization-geometry",
+  "bibtexKey": "kayadan2026continuationawaresteering",
+  "texFile": "manuscript.tex",
+  "pdfFile": "manuscript.pdf",
+  "figureAlt": [
+    "The original and corrected AdamW proposals each take three updates on identical future batches before their losses are compared on training batch C."
+  ]
+}

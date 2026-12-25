@@ -31,3 +31,9 @@ paper/figures/*.log
 Thumbs.db
 .vscode/
 .idea/
+
+# Local training logs and interrupted-run caches
+/data-local/
+/paper/orbital/*.aux
+/paper/orbital/*.log
+/paper/orbital/*.out

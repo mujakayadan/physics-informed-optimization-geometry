@@ -1,0 +1,41 @@
+\section{Related work and scope}
+
+\paragraph{Scale symmetry.}
+A positive rescaling of the incoming weights and bias of a ReLU unit,
+paired with inverse rescaling of its outgoing weights, preserves its
+contribution to the next layer.
+\href{https://arxiv.org/abs/1506.02617}{Neyshabur et al. (2015)}
+developed Path-SGD around a rescaling-invariant path regularizer.
+\href{https://arxiv.org/abs/1802.03713}{Meng et al. (2018)}
+optimized invariant path coordinates, and
+\href{https://arxiv.org/abs/2612.06200}{Leroy et al. (2026)}
+characterized the balanced set as a categorical quotient for homogeneous
+networks. Our projection uses the Euclidean metric at the current
+parameters. Removing a known gauge tangent gives a local orthogonality
+condition. Equivalent parameterizations can still produce different
+adaptive steps.
+
+\paragraph{Projection and exploration.}
+AdamP removes radial motion from updates of selected scale-invariant
+weights \href{https://arxiv.org/abs/2006.08217}{(Heo et al., 2020)}.
+A coupled ReLU rescaling instead changes adjacent layers in opposite
+directions. \href{https://arxiv.org/abs/2205.10637}{Zhao et al. (2022)}
+use symmetry transformations to move along a loss level set and
+improve subsequent optimization.
+\href{https://arxiv.org/abs/2502.11362}{Wu et al. (2025)}
+project the gradient of a teleportation objective into an input null
+space. We ask what remains available for exploration after removing a
+specified symmetry component from an adaptive proposal. A residual
+orthogonal to the minibatch gradient can change individual predictions
+even when its first-order contribution to the scalar loss vanishes.
+
+\paragraph{Connection to geometric steering.}
+\href{https://doi.org/10.5281/zenodo.25541331}{Kayadan's geometric framework}
+studies balanced ReLU gauges, magnetic rotations and scalar control of
+step size through a foliation lapse. The orbital study measures motion
+relative to a moving center. Here a known symmetry supplies the reference
+direction, and the regular loss levels define the local foliation.
+Rotating the residual within the common orthogonal complement keeps
+the gradient projection fixed. This separates a test of steering from
+a change in the first-order loss prediction. Curvature and activation
+changes can still alter the finite-step loss.

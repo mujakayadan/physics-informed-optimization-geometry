@@ -1,0 +1,128 @@
+{
+  "skew_adjacent": {
+    "zero_work_abs_err": 0.0,
+    "dissipation_abs_err": 0.0,
+    "euler_norm_sq_identity_err": 0.0,
+    "cayley_norm_abs_err": 1.7763568394002505e-15,
+    "explicit_norm_ratio": 1.1926860441876561,
+    "expected_sqrt_1_plus_a2": 1.1926860441876563
+  },
+  "skew_halves": {
+    "zero_work_abs_err": 0.0,
+    "dissipation_abs_err": 0.0,
+    "euler_norm_sq_identity_err": 0.0,
+    "cayley_norm_abs_err": 1.7763568394002505e-15,
+    "explicit_norm_ratio": 1.192686044187656,
+    "expected_sqrt_1_plus_a2": 1.1926860441876563
+  },
+  "grad_aligned_cayley_norm_err": 0.0,
+  "multistep_free_velocity_200": {
+    "beta": 0.9,
+    "alpha": 0.6,
+    "explicit_growth_factor_per_step": 1.049571341072154,
+    "initial_norm": 9.83468027677626,
+    "cayley_final_norm": 6.938444736099052e-09,
+    "explicit_final_norm": 156730.3020470721
+  },
+  "csl_jacobian_det_checks": [
+    {
+      "beta": 0.5,
+      "lr": 0.01,
+      "det": 0.062499999999999965,
+      "expected_beta_pow_d": 0.0625,
+      "abs_err": 3.469446951953614e-17
+    },
+    {
+      "beta": 0.5,
+      "lr": 0.1,
+      "det": 0.062499999999999986,
+      "expected_beta_pow_d": 0.0625,
+      "abs_err": 1.3877787807814457e-17
+    },
+    {
+      "beta": 0.5,
+      "lr": 0.5,
+      "det": 0.06250000000000003,
+      "expected_beta_pow_d": 0.0625,
+      "abs_err": 2.7755575615628914e-17
+    },
+    {
+      "beta": 0.8,
+      "lr": 0.01,
+      "det": 0.4096000000000001,
+      "expected_beta_pow_d": 0.4096000000000001,
+      "abs_err": 0.0
+    },
+    {
+      "beta": 0.8,
+      "lr": 0.1,
+      "det": 0.40960000000000024,
+      "expected_beta_pow_d": 0.4096000000000001,
+      "abs_err": 1.6653345369377348e-16
+    },
+    {
+      "beta": 0.8,
+      "lr": 0.5,
+      "det": 0.40960000000000024,
+      "expected_beta_pow_d": 0.4096000000000001,
+      "abs_err": 1.6653345369377348e-16
+    },
+    {
+      "beta": 0.9,
+      "lr": 0.01,
+      "det": 0.6561,
+      "expected_beta_pow_d": 0.6561,
+      "abs_err": 0.0
+    },
+    {
+      "beta": 0.9,
+      "lr": 0.1,
+      "det": 0.6561,
+      "expected_beta_pow_d": 0.6561,
+      "abs_err": 0.0
+    },
+    {
+      "beta": 0.9,
+      "lr": 0.5,
+      "det": 0.6561000000000001,
+      "expected_beta_pow_d": 0.6561,
+      "abs_err": 1.1102230246251565e-16
+    },
+    {
+      "beta": 0.95,
+      "lr": 0.01,
+      "det": 0.81450625,
+      "expected_beta_pow_d": 0.8145062499999999,
+      "abs_err": 1.1102230246251565e-16
+    },
+    {
+      "beta": 0.95,
+      "lr": 0.1,
+      "det": 0.8145062500000002,
+      "expected_beta_pow_d": 0.8145062499999999,
+      "abs_err": 3.3306690738754696e-16
+    },
+    {
+      "beta": 0.95,
+      "lr": 0.5,
+      "det": 0.8145062499999985,
+      "expected_beta_pow_d": 0.8145062499999999,
+      "abs_err": 1.3322676295501878e-15
+    }
+  ],
+  "csl_max_det_err": 1.3322676295501878e-15,
+  "foliation_lapse_bounds": {
+    "c": 2.5,
+    "theoretical_speed_sq_sup": 0.4,
+    "observed_max_speed_sq": 0.399999999999996,
+    "strictly_below_bound": true,
+    "min_lapse": 1.0102051295189189e-07,
+    "max_lapse": 0.9999999999457805
+  },
+  "cholesky_lapse_spd": {
+    "min_L_diag": 0.22368361074330614,
+    "min_eig_LLT": 0.0270841284440775,
+    "all_steps_strict_descent": true,
+    "final_loss": 1.61004679952064
+  }
+}

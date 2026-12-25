@@ -1,0 +1,1419 @@
+{
+  "config": {
+    "suite": "2c",
+    "seed": 0,
+    "options": {
+      "epochs": 6
+    },
+    "function": "run_suite_2c_cifar",
+    "code": {
+      "experiments\\optimizers\\exp2_symplectic_flaso.py": "4527347e7a9e65fee8cb6f8a5f5a7218ec60103b67a6b755dd30bc3e639ecbe8",
+      "src\\optimizers.py": "b5f194fecb0adf4798435206f28320f3ddc41964a30a78125950500b3e567dcc"
+    }
+  },
+  "hash": "2595fc5b63e729ef978bf18c9ce37562dcd0058cef84951be6b27c62b52cb518",
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.15.0+cu132",
+    "cuda": "13.2",
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "git": "44e8d57384b7405f3e0de9b8fa8a143f119cc190"
+  },
+  "elapsed": 184.44947829993907,
+  "results": {
+    "Heavy-Ball": {
+      "1x": {
+        "lr_mult": 1.0,
+        "lr": 0.05,
+        "div_rate": 0.0,
+        "val_acc": {
+          "mean": 0.4993,
+          "std": 0.0,
+          "median": 0.4993,
+          "n_finite": 1
+        },
+        "val_loss": {
+          "mean": 1.393795718383789,
+          "std": 0.0,
+          "median": 1.393795718383789,
+          "n_finite": 1
+        },
+        "lambda_max": {
+          "mean": 102.34215483535081,
+          "std": 0.0,
+          "median": 102.34215483535081,
+          "n_finite": 1
+        },
+        "hessian_trace": {
+          "mean": 793.7669118742148,
+          "std": 0.0,
+          "median": 793.7669118742148,
+          "n_finite": 1
+        },
+        "sec_per_epoch": {
+          "mean": 1.2167207833263092,
+          "std": 0.0,
+          "median": 1.2167207833263092,
+          "n_finite": 1
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "diverged": false,
+            "val_acc": 0.4993,
+            "val_loss": 1.393795718383789,
+            "lambda_max": 102.34215483535081,
+            "hessian_trace": 793.7669118742148,
+            "sec_per_epoch": 1.2167207833263092
+          }
+        ]
+      },
+      "2x": {
+        "lr_mult": 2.0,
+        "lr": 0.1,
+        "div_rate": 0.0,
+        "val_acc": {
+          "mean": 0.5784,
+          "std": 0.0,
+          "median": 0.5784,
+          "n_finite": 1
+        },
+        "val_loss": {
+          "mean": 1.1797992126464845,
+          "std": 0.0,
+          "median": 1.1797992126464845,
+          "n_finite": 1
+        },
+        "lambda_max": {
+          "mean": 69.42535274196416,
+          "std": 0.0,
+          "median": 69.42535274196416,
+          "n_finite": 1
+        },
+        "hessian_trace": {
+          "mean": 422.70178168515366,
+          "std": 0.0,
+          "median": 422.70178168515366,
+          "n_finite": 1
+        },
+        "sec_per_epoch": {
+          "mean": 0.9838780999998562,
+          "std": 0.0,
+          "median": 0.9838780999998562,
+          "n_finite": 1
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "diverged": false,
+            "val_acc": 0.5784,
+            "val_loss": 1.1797992126464845,
+            "lambda_max": 69.42535274196416,
+            "hessian_trace": 422.70178168515366,
+            "sec_per_epoch": 0.9838780999998562
+          }
+        ]
+      },
+      "3x": {
+        "lr_mult": 3.0,
+        "lr": 0.15000000000000002,
+        "div_rate": 0.0,
+        "val_acc": {
+          "mean": 0.6351,
+          "std": 0.0,
+          "median": 0.6351,
+          "n_finite": 1
+        },
+        "val_loss": {
+          "mean": 1.0154111083984374,
+          "std": 0.0,
+          "median": 1.0154111083984374,
+          "n_finite": 1
+        },
+        "lambda_max": {
+          "mean": 47.07773327315226,
+          "std": 0.0,
+          "median": 47.07773327315226,
+          "n_finite": 1
+        },
+        "hessian_trace": {
+          "mean": 354.34425701697666,
+          "std": 0.0,
+          "median": 354.34425701697666,
+          "n_finite": 1
+        },
+        "sec_per_epoch": {
+          "mean": 0.983999016675322,
+          "std": 0.0,
+          "median": 0.983999016675322,
+          "n_finite": 1
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "diverged": false,
+            "val_acc": 0.6351,
+            "val_loss": 1.0154111083984374,
+            "lambda_max": 47.07773327315226,
+            "hessian_trace": 354.34425701697666,
+            "sec_per_epoch": 0.983999016675322
+          }
+        ]
+      },
+      "5x": {
+        "lr_mult": 5.0,
+        "lr": 0.25,
+        "div_rate": 0.0,
+        "val_acc": {
+          "mean": 0.5566,
+          "std": 0.0,
+          "median": 0.5566,
+          "n_finite": 1
+        },
+        "val_loss": {
+          "mean": 1.227563934326172,
+          "std": 0.0,
+          "median": 1.227563934326172,
+          "n_finite": 1
+        },
+        "lambda_max": {
+          "mean": 48.51058816164732,
+          "std": 0.0,
+          "median": 48.51058816164732,
+          "n_finite": 1
+        },
+        "hessian_trace": {
+          "mean": 261.0601708094279,
+          "std": 0.0,
+          "median": 261.0601708094279,
+          "n_finite": 1
+        },
+        "sec_per_epoch": {
+          "mean": 0.9903198500008633,
+          "std": 0.0,
+          "median": 0.9903198500008633,
+          "n_finite": 1
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "diverged": false,
+            "val_acc": 0.5566,
+            "val_loss": 1.227563934326172,
+            "lambda_max": 48.51058816164732,
+            "hessian_trace": 261.0601708094279,
+            "sec_per_epoch": 0.9903198500008633
+          }
+        ]
+      },
+      "8x": {
+        "lr_mult": 8.0,
+        "lr": 0.4,
+        "div_rate": 1.0,
+        "val_acc": {
+          "mean": null,
+          "std": null,
+          "median": null,
+          "n_finite": 0
+        },
+        "val_loss": {
+          "mean": null,
+          "std": null,
+          "median": null,
+          "n_finite": 0
+        },
+        "lambda_max": {
+          "mean": null,
+          "std": null,
+          "median": null,
+          "n_finite": 0
+        },
+        "hessian_trace": {
+          "mean": null,
+          "std": null,
+          "median": null,
+          "n_finite": 0
+        },
+        "sec_per_epoch": {
+          "mean": 0.7747936000814661,
+          "std": 0.0,
+          "median": 0.7747936000814661,
+          "n_finite": 1
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "diverged": true,
+            "val_acc": 0.0,
+            "val_loss": null,
+            "lambda_max": null,
+            "hessian_trace": null,
+            "sec_per_epoch": 0.7747936000814661
+          }
+        ]
+      }
+    },
+    "Nesterov": {
+      "1x": {
+        "lr_mult": 1.0,
+        "lr": 0.05,
+        "div_rate": 0.0,
+        "val_acc": {
+          "mean": 0.5095,
+          "std": 0.0,
+          "median": 0.5095,
+          "n_finite": 1
+        },
+        "val_loss": {
+          "mean": 1.3673347045898439,
+          "std": 0.0,
+          "median": 1.3673347045898439,
+          "n_finite": 1
+        },
+        "lambda_max": {
+          "mean": 125.41254963167012,
+          "std": 0.0,
+          "median": 125.41254963167012,
+          "n_finite": 1
+        },
+        "hessian_trace": {
+          "mean": 965.2482670247555,
+          "std": 0.0,
+          "median": 965.2482670247555,
+          "n_finite": 1
+        },
+        "sec_per_epoch": {
+          "mean": 0.9795681666776849,
+          "std": 0.0,
+          "median": 0.9795681666776849,
+          "n_finite": 1
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "diverged": false,
+            "val_acc": 0.5095,
+            "val_loss": 1.3673347045898439,
+            "lambda_max": 125.41254963167012,
+            "hessian_trace": 965.2482670247555,
+            "sec_per_epoch": 0.9795681666776849
+          }
+        ]
+      },
+      "2x": {
+        "lr_mult": 2.0,
+        "lr": 0.1,
+        "div_rate": 0.0,
+        "val_acc": {
+          "mean": 0.5821,
+          "std": 0.0,
+          "median": 0.5821,
+          "n_finite": 1
+        },
+        "val_loss": {
+          "mean": 1.1636726318359376,
+          "std": 0.0,
+          "median": 1.1636726318359376,
+          "n_finite": 1
+        },
+        "lambda_max": {
+          "mean": 70.96513753710315,
+          "std": 0.0,
+          "median": 70.96513753710315,
+          "n_finite": 1
+        },
+        "hessian_trace": {
+          "mean": 481.2218397210042,
+          "std": 0.0,
+          "median": 481.2218397210042,
+          "n_finite": 1
+        },
+        "sec_per_epoch": {
+          "mean": 0.9799339166687181,
+          "std": 0.0,
+          "median": 0.9799339166687181,
+          "n_finite": 1
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "diverged": false,
+            "val_acc": 0.5821,
+            "val_loss": 1.1636726318359376,
+            "lambda_max": 70.96513753710315,
+            "hessian_trace": 481.2218397210042,
+            "sec_per_epoch": 0.9799339166687181
+          }
+        ]
+      },
+      "3x": {
+        "lr_mult": 3.0,
+        "lr": 0.15000000000000002,
+        "div_rate": 0.0,
+        "val_acc": {
+          "mean": 0.6129,
+          "std": 0.0,
+          "median": 0.6129,
+          "n_finite": 1
+        },
+        "val_loss": {
+          "mean": 1.0694564544677734,
+          "std": 0.0,
+          "median": 1.0694564544677734,
+          "n_finite": 1
+        },
+        "lambda_max": {
+          "mean": 43.743340127170086,
+          "std": 0.0,
+          "median": 43.743340127170086,
+          "n_finite": 1
+        },
+        "hessian_trace": {
+          "mean": 422.618066539367,
+          "std": 0.0,
+          "median": 422.618066539367,
+          "n_finite": 1
+        },
+        "sec_per_epoch": {
+          "mean": 1.0013067833303164,
+          "std": 0.0,
+          "median": 1.0013067833303164,
+          "n_finite": 1
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "diverged": false,
+            "val_acc": 0.6129,
+            "val_loss": 1.0694564544677734,
+            "lambda_max": 43.743340127170086,
+            "hessian_trace": 422.618066539367,
+            "sec_per_epoch": 1.0013067833303164
+          }
+        ]
+      },
+      "5x": {
+        "lr_mult": 5.0,
+        "lr": 0.25,
+        "div_rate": 1.0,
+        "val_acc": {
+          "mean": null,
+          "std": null,
+          "median": null,
+          "n_finite": 0
+        },
+        "val_loss": {
+          "mean": null,
+          "std": null,
+          "median": null,
+          "n_finite": 0
+        },
+        "lambda_max": {
+          "mean": null,
+          "std": null,
+          "median": null,
+          "n_finite": 0
+        },
+        "hessian_trace": {
+          "mean": null,
+          "std": null,
+          "median": null,
+          "n_finite": 0
+        },
+        "sec_per_epoch": {
+          "mean": 1.1399304000660777,
+          "std": 0.0,
+          "median": 1.1399304000660777,
+          "n_finite": 1
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "diverged": true,
+            "val_acc": 0.0,
+            "val_loss": null,
+            "lambda_max": null,
+            "hessian_trace": null,
+            "sec_per_epoch": 1.1399304000660777
+          }
+        ]
+      },
+      "8x": {
+        "lr_mult": 8.0,
+        "lr": 0.4,
+        "div_rate": 1.0,
+        "val_acc": {
+          "mean": null,
+          "std": null,
+          "median": null,
+          "n_finite": 0
+        },
+        "val_loss": {
+          "mean": null,
+          "std": null,
+          "median": null,
+          "n_finite": 0
+        },
+        "lambda_max": {
+          "mean": null,
+          "std": null,
+          "median": null,
+          "n_finite": 0
+        },
+        "hessian_trace": {
+          "mean": null,
+          "std": null,
+          "median": null,
+          "n_finite": 0
+        },
+        "sec_per_epoch": {
+          "mean": 0.3584946000482887,
+          "std": 0.0,
+          "median": 0.3584946000482887,
+          "n_finite": 1
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "diverged": true,
+            "val_acc": 0.0,
+            "val_loss": null,
+            "lambda_max": null,
+            "hessian_trace": null,
+            "sec_per_epoch": 0.3584946000482887
+          }
+        ]
+      }
+    },
+    "AdamW": {
+      "1x": {
+        "lr_mult": 1.0,
+        "lr": 0.0015,
+        "div_rate": 0.0,
+        "val_acc": {
+          "mean": 0.616,
+          "std": 0.0,
+          "median": 0.616,
+          "n_finite": 1
+        },
+        "val_loss": {
+          "mean": 1.0828055603027344,
+          "std": 0.0,
+          "median": 1.0828055603027344,
+          "n_finite": 1
+        },
+        "lambda_max": {
+          "mean": 110.27415009890683,
+          "std": 0.0,
+          "median": 110.27415009890683,
+          "n_finite": 1
+        },
+        "hessian_trace": {
+          "mean": 922.5433175812165,
+          "std": 0.0,
+          "median": 922.5433175812165,
+          "n_finite": 1
+        },
+        "sec_per_epoch": {
+          "mean": 0.9827842999948189,
+          "std": 0.0,
+          "median": 0.9827842999948189,
+          "n_finite": 1
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "diverged": false,
+            "val_acc": 0.616,
+            "val_loss": 1.0828055603027344,
+            "lambda_max": 110.27415009890683,
+            "hessian_trace": 922.5433175812165,
+            "sec_per_epoch": 0.9827842999948189
+          }
+        ]
+      },
+      "2x": {
+        "lr_mult": 2.0,
+        "lr": 0.003,
+        "div_rate": 0.0,
+        "val_acc": {
+          "mean": 0.7085,
+          "std": 0.0,
+          "median": 0.7085,
+          "n_finite": 1
+        },
+        "val_loss": {
+          "mean": 0.8230575256347656,
+          "std": 0.0,
+          "median": 0.8230575256347656,
+          "n_finite": 1
+        },
+        "lambda_max": {
+          "mean": 109.50010633422062,
+          "std": 0.0,
+          "median": 109.50010633422062,
+          "n_finite": 1
+        },
+        "hessian_trace": {
+          "mean": 590.5001133903861,
+          "std": 0.0,
+          "median": 590.5001133903861,
+          "n_finite": 1
+        },
+        "sec_per_epoch": {
+          "mean": 0.9821816833379368,
+          "std": 0.0,
+          "median": 0.9821816833379368,
+          "n_finite": 1
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "diverged": false,
+            "val_acc": 0.7085,
+            "val_loss": 0.8230575256347656,
+            "lambda_max": 109.50010633422062,
+            "hessian_trace": 590.5001133903861,
+            "sec_per_epoch": 0.9821816833379368
+          }
+        ]
+      },
+      "3x": {
+        "lr_mult": 3.0,
+        "lr": 0.0045000000000000005,
+        "div_rate": 0.0,
+        "val_acc": {
+          "mean": 0.7593,
+          "std": 0.0,
+          "median": 0.7593,
+          "n_finite": 1
+        },
+        "val_loss": {
+          "mean": 0.6925270141601563,
+          "std": 0.0,
+          "median": 0.6925270141601563,
+          "n_finite": 1
+        },
+        "lambda_max": {
+          "mean": 75.21145108831115,
+          "std": 0.0,
+          "median": 75.21145108831115,
+          "n_finite": 1
+        },
+        "hessian_trace": {
+          "mean": 603.5244995156924,
+          "std": 0.0,
+          "median": 603.5244995156924,
+          "n_finite": 1
+        },
+        "sec_per_epoch": {
+          "mean": 1.0023885166738182,
+          "std": 0.0,
+          "median": 1.0023885166738182,
+          "n_finite": 1
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "diverged": false,
+            "val_acc": 0.7593,
+            "val_loss": 0.6925270141601563,
+            "lambda_max": 75.21145108831115,
+            "hessian_trace": 603.5244995156924,
+            "sec_per_epoch": 1.0023885166738182
+          }
+        ]
+      },
+      "5x": {
+        "lr_mult": 5.0,
+        "lr": 0.0075,
+        "div_rate": 0.0,
+        "val_acc": {
+          "mean": 0.7409,
+          "std": 0.0,
+          "median": 0.7409,
+          "n_finite": 1
+        },
+        "val_loss": {
+          "mean": 0.7357161087036133,
+          "std": 0.0,
+          "median": 0.7357161087036133,
+          "n_finite": 1
+        },
+        "lambda_max": {
+          "mean": 70.7944518297445,
+          "std": 0.0,
+          "median": 70.7944518297445,
+          "n_finite": 1
+        },
+        "hessian_trace": {
+          "mean": 481.9573892516394,
+          "std": 0.0,
+          "median": 481.9573892516394,
+          "n_finite": 1
+        },
+        "sec_per_epoch": {
+          "mean": 0.9891400333338728,
+          "std": 0.0,
+          "median": 0.9891400333338728,
+          "n_finite": 1
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "diverged": false,
+            "val_acc": 0.7409,
+            "val_loss": 0.7357161087036133,
+            "lambda_max": 70.7944518297445,
+            "hessian_trace": 481.9573892516394,
+            "sec_per_epoch": 0.9891400333338728
+          }
+        ]
+      },
+      "8x": {
+        "lr_mult": 8.0,
+        "lr": 0.012,
+        "div_rate": 0.0,
+        "val_acc": {
+          "mean": 0.5085,
+          "std": 0.0,
+          "median": 0.5085,
+          "n_finite": 1
+        },
+        "val_loss": {
+          "mean": 1.357989337158203,
+          "std": 0.0,
+          "median": 1.357989337158203,
+          "n_finite": 1
+        },
+        "lambda_max": {
+          "mean": 71.68746623082552,
+          "std": 0.0,
+          "median": 71.68746623082552,
+          "n_finite": 1
+        },
+        "hessian_trace": {
+          "mean": 601.025607008487,
+          "std": 0.0,
+          "median": 601.025607008487,
+          "n_finite": 1
+        },
+        "sec_per_epoch": {
+          "mean": 0.9923624833269665,
+          "std": 0.0,
+          "median": 0.9923624833269665,
+          "n_finite": 1
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "diverged": false,
+            "val_acc": 0.5085,
+            "val_loss": 1.357989337158203,
+            "lambda_max": 71.68746623082552,
+            "hessian_trace": 601.025607008487,
+            "sec_per_epoch": 0.9923624833269665
+          }
+        ]
+      }
+    },
+    "HB+GradClip": {
+      "1x": {
+        "lr_mult": 1.0,
+        "lr": 0.05,
+        "div_rate": 0.0,
+        "val_acc": {
+          "mean": 0.4846,
+          "std": 0.0,
+          "median": 0.4846,
+          "n_finite": 1
+        },
+        "val_loss": {
+          "mean": 1.432214419555664,
+          "std": 0.0,
+          "median": 1.432214419555664,
+          "n_finite": 1
+        },
+        "lambda_max": {
+          "mean": 102.63209436647594,
+          "std": 0.0,
+          "median": 102.63209436647594,
+          "n_finite": 1
+        },
+        "hessian_trace": {
+          "mean": 827.5304612517357,
+          "std": 0.0,
+          "median": 827.5304612517357,
+          "n_finite": 1
+        },
+        "sec_per_epoch": {
+          "mean": 1.0042131000082009,
+          "std": 0.0,
+          "median": 1.0042131000082009,
+          "n_finite": 1
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "diverged": false,
+            "val_acc": 0.4846,
+            "val_loss": 1.432214419555664,
+            "lambda_max": 102.63209436647594,
+            "hessian_trace": 827.5304612517357,
+            "sec_per_epoch": 1.0042131000082009
+          }
+        ]
+      },
+      "2x": {
+        "lr_mult": 2.0,
+        "lr": 0.1,
+        "div_rate": 0.0,
+        "val_acc": {
+          "mean": 0.5723,
+          "std": 0.0,
+          "median": 0.5723,
+          "n_finite": 1
+        },
+        "val_loss": {
+          "mean": 1.2008757598876953,
+          "std": 0.0,
+          "median": 1.2008757598876953,
+          "n_finite": 1
+        },
+        "lambda_max": {
+          "mean": 71.53747091908008,
+          "std": 0.0,
+          "median": 71.53747091908008,
+          "n_finite": 1
+        },
+        "hessian_trace": {
+          "mean": 447.9806818117698,
+          "std": 0.0,
+          "median": 447.9806818117698,
+          "n_finite": 1
+        },
+        "sec_per_epoch": {
+          "mean": 1.0203643666657929,
+          "std": 0.0,
+          "median": 1.0203643666657929,
+          "n_finite": 1
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "diverged": false,
+            "val_acc": 0.5723,
+            "val_loss": 1.2008757598876953,
+            "lambda_max": 71.53747091908008,
+            "hessian_trace": 447.9806818117698,
+            "sec_per_epoch": 1.0203643666657929
+          }
+        ]
+      },
+      "3x": {
+        "lr_mult": 3.0,
+        "lr": 0.15000000000000002,
+        "div_rate": 0.0,
+        "val_acc": {
+          "mean": 0.6276,
+          "std": 0.0,
+          "median": 0.6276,
+          "n_finite": 1
+        },
+        "val_loss": {
+          "mean": 1.0398017150878907,
+          "std": 0.0,
+          "median": 1.0398017150878907,
+          "n_finite": 1
+        },
+        "lambda_max": {
+          "mean": 47.34170122258365,
+          "std": 0.0,
+          "median": 47.34170122258365,
+          "n_finite": 1
+        },
+        "hessian_trace": {
+          "mean": 290.23644846429426,
+          "std": 0.0,
+          "median": 290.23644846429426,
+          "n_finite": 1
+        },
+        "sec_per_epoch": {
+          "mean": 1.0099756833321105,
+          "std": 0.0,
+          "median": 1.0099756833321105,
+          "n_finite": 1
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "diverged": false,
+            "val_acc": 0.6276,
+            "val_loss": 1.0398017150878907,
+            "lambda_max": 47.34170122258365,
+            "hessian_trace": 290.23644846429426,
+            "sec_per_epoch": 1.0099756833321105
+          }
+        ]
+      },
+      "5x": {
+        "lr_mult": 5.0,
+        "lr": 0.25,
+        "div_rate": 0.0,
+        "val_acc": {
+          "mean": 0.6647,
+          "std": 0.0,
+          "median": 0.6647,
+          "n_finite": 1
+        },
+        "val_loss": {
+          "mean": 0.937045458984375,
+          "std": 0.0,
+          "median": 0.937045458984375,
+          "n_finite": 1
+        },
+        "lambda_max": {
+          "mean": 29.64901186944917,
+          "std": 0.0,
+          "median": 29.64901186944917,
+          "n_finite": 1
+        },
+        "hessian_trace": {
+          "mean": 250.77403514832258,
+          "std": 0.0,
+          "median": 250.77403514832258,
+          "n_finite": 1
+        },
+        "sec_per_epoch": {
+          "mean": 1.0217241333254303,
+          "std": 0.0,
+          "median": 1.0217241333254303,
+          "n_finite": 1
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "diverged": false,
+            "val_acc": 0.6647,
+            "val_loss": 0.937045458984375,
+            "lambda_max": 29.64901186944917,
+            "hessian_trace": 250.77403514832258,
+            "sec_per_epoch": 1.0217241333254303
+          }
+        ]
+      },
+      "8x": {
+        "lr_mult": 8.0,
+        "lr": 0.4,
+        "div_rate": 0.0,
+        "val_acc": {
+          "mean": 0.7054,
+          "std": 0.0,
+          "median": 0.7054,
+          "n_finite": 1
+        },
+        "val_loss": {
+          "mean": 0.8379796997070312,
+          "std": 0.0,
+          "median": 0.8379796997070312,
+          "n_finite": 1
+        },
+        "lambda_max": {
+          "mean": 25.6567172575742,
+          "std": 0.0,
+          "median": 25.6567172575742,
+          "n_finite": 1
+        },
+        "hessian_trace": {
+          "mean": 220.42920714368424,
+          "std": 0.0,
+          "median": 220.42920714368424,
+          "n_finite": 1
+        },
+        "sec_per_epoch": {
+          "mean": 1.0233886499966804,
+          "std": 0.0,
+          "median": 1.0233886499966804,
+          "n_finite": 1
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "diverged": false,
+            "val_acc": 0.7054,
+            "val_loss": 0.8379796997070312,
+            "lambda_max": 25.6567172575742,
+            "hessian_trace": 220.42920714368424,
+            "sec_per_epoch": 1.0233886499966804
+          }
+        ]
+      }
+    },
+    "CSL": {
+      "1x": {
+        "lr_mult": 1.0,
+        "lr": 0.05,
+        "div_rate": 0.0,
+        "val_acc": {
+          "mean": 0.5007,
+          "std": 0.0,
+          "median": 0.5007,
+          "n_finite": 1
+        },
+        "val_loss": {
+          "mean": 1.3895571411132812,
+          "std": 0.0,
+          "median": 1.3895571411132812,
+          "n_finite": 1
+        },
+        "lambda_max": {
+          "mean": 126.70255905855447,
+          "std": 0.0,
+          "median": 126.70255905855447,
+          "n_finite": 1
+        },
+        "hessian_trace": {
+          "mean": 803.1131705641747,
+          "std": 0.0,
+          "median": 803.1131705641747,
+          "n_finite": 1
+        },
+        "sec_per_epoch": {
+          "mean": 1.0284653833368793,
+          "std": 0.0,
+          "median": 1.0284653833368793,
+          "n_finite": 1
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "diverged": false,
+            "val_acc": 0.5007,
+            "val_loss": 1.3895571411132812,
+            "lambda_max": 126.70255905855447,
+            "hessian_trace": 803.1131705641747,
+            "sec_per_epoch": 1.0284653833368793
+          }
+        ]
+      },
+      "2x": {
+        "lr_mult": 2.0,
+        "lr": 0.1,
+        "div_rate": 0.0,
+        "val_acc": {
+          "mean": 0.5914,
+          "std": 0.0,
+          "median": 0.5914,
+          "n_finite": 1
+        },
+        "val_loss": {
+          "mean": 1.143223110961914,
+          "std": 0.0,
+          "median": 1.143223110961914,
+          "n_finite": 1
+        },
+        "lambda_max": {
+          "mean": 62.742411537561566,
+          "std": 0.0,
+          "median": 62.742411537561566,
+          "n_finite": 1
+        },
+        "hessian_trace": {
+          "mean": 402.0028278231621,
+          "std": 0.0,
+          "median": 402.0028278231621,
+          "n_finite": 1
+        },
+        "sec_per_epoch": {
+          "mean": 1.067386499994124,
+          "std": 0.0,
+          "median": 1.067386499994124,
+          "n_finite": 1
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "diverged": false,
+            "val_acc": 0.5914,
+            "val_loss": 1.143223110961914,
+            "lambda_max": 62.742411537561566,
+            "hessian_trace": 402.0028278231621,
+            "sec_per_epoch": 1.067386499994124
+          }
+        ]
+      },
+      "3x": {
+        "lr_mult": 3.0,
+        "lr": 0.15000000000000002,
+        "div_rate": 0.0,
+        "val_acc": {
+          "mean": 0.644,
+          "std": 0.0,
+          "median": 0.644,
+          "n_finite": 1
+        },
+        "val_loss": {
+          "mean": 0.997590771484375,
+          "std": 0.0,
+          "median": 0.997590771484375,
+          "n_finite": 1
+        },
+        "lambda_max": {
+          "mean": 45.23009023535997,
+          "std": 0.0,
+          "median": 45.23009023535997,
+          "n_finite": 1
+        },
+        "hessian_trace": {
+          "mean": 301.56483508025605,
+          "std": 0.0,
+          "median": 301.56483508025605,
+          "n_finite": 1
+        },
+        "sec_per_epoch": {
+          "mean": 1.0347019333275966,
+          "std": 0.0,
+          "median": 1.0347019333275966,
+          "n_finite": 1
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "diverged": false,
+            "val_acc": 0.644,
+            "val_loss": 0.997590771484375,
+            "lambda_max": 45.23009023535997,
+            "hessian_trace": 301.56483508025605,
+            "sec_per_epoch": 1.0347019333275966
+          }
+        ]
+      },
+      "5x": {
+        "lr_mult": 5.0,
+        "lr": 0.25,
+        "div_rate": 0.0,
+        "val_acc": {
+          "mean": 0.6416,
+          "std": 0.0,
+          "median": 0.6416,
+          "n_finite": 1
+        },
+        "val_loss": {
+          "mean": 0.9930571533203125,
+          "std": 0.0,
+          "median": 0.9930571533203125,
+          "n_finite": 1
+        },
+        "lambda_max": {
+          "mean": 30.419651087373495,
+          "std": 0.0,
+          "median": 30.419651087373495,
+          "n_finite": 1
+        },
+        "hessian_trace": {
+          "mean": 264.082729468743,
+          "std": 0.0,
+          "median": 264.082729468743,
+          "n_finite": 1
+        },
+        "sec_per_epoch": {
+          "mean": 1.0310724666536164,
+          "std": 0.0,
+          "median": 1.0310724666536164,
+          "n_finite": 1
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "diverged": false,
+            "val_acc": 0.6416,
+            "val_loss": 0.9930571533203125,
+            "lambda_max": 30.419651087373495,
+            "hessian_trace": 264.082729468743,
+            "sec_per_epoch": 1.0310724666536164
+          }
+        ]
+      },
+      "8x": {
+        "lr_mult": 8.0,
+        "lr": 0.4,
+        "div_rate": 1.0,
+        "val_acc": {
+          "mean": null,
+          "std": null,
+          "median": null,
+          "n_finite": 0
+        },
+        "val_loss": {
+          "mean": null,
+          "std": null,
+          "median": null,
+          "n_finite": 0
+        },
+        "lambda_max": {
+          "mean": null,
+          "std": null,
+          "median": null,
+          "n_finite": 0
+        },
+        "hessian_trace": {
+          "mean": null,
+          "std": null,
+          "median": null,
+          "n_finite": 0
+        },
+        "sec_per_epoch": {
+          "mean": 0.7775218000169843,
+          "std": 0.0,
+          "median": 0.7775218000169843,
+          "n_finite": 1
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "diverged": true,
+            "val_acc": 0.0,
+            "val_loss": null,
+            "lambda_max": null,
+            "hessian_trace": null,
+            "sec_per_epoch": 0.7775218000169843
+          }
+        ]
+      }
+    },
+    "FLASO": {
+      "1x": {
+        "lr_mult": 1.0,
+        "lr": 0.05,
+        "div_rate": 0.0,
+        "val_acc": {
+          "mean": 0.4703,
+          "std": 0.0,
+          "median": 0.4703,
+          "n_finite": 1
+        },
+        "val_loss": {
+          "mean": 1.470104098510742,
+          "std": 0.0,
+          "median": 1.470104098510742,
+          "n_finite": 1
+        },
+        "lambda_max": {
+          "mean": 119.1360922884196,
+          "std": 0.0,
+          "median": 119.1360922884196,
+          "n_finite": 1
+        },
+        "hessian_trace": {
+          "mean": 878.7404467364153,
+          "std": 0.0,
+          "median": 878.7404467364153,
+          "n_finite": 1
+        },
+        "sec_per_epoch": {
+          "mean": 1.0858718333377813,
+          "std": 0.0,
+          "median": 1.0858718333377813,
+          "n_finite": 1
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "diverged": false,
+            "val_acc": 0.4703,
+            "val_loss": 1.470104098510742,
+            "lambda_max": 119.1360922884196,
+            "hessian_trace": 878.7404467364153,
+            "sec_per_epoch": 1.0858718333377813
+          }
+        ]
+      },
+      "2x": {
+        "lr_mult": 2.0,
+        "lr": 0.1,
+        "div_rate": 0.0,
+        "val_acc": {
+          "mean": 0.5591,
+          "std": 0.0,
+          "median": 0.5591,
+          "n_finite": 1
+        },
+        "val_loss": {
+          "mean": 1.223498779296875,
+          "std": 0.0,
+          "median": 1.223498779296875,
+          "n_finite": 1
+        },
+        "lambda_max": {
+          "mean": 116.37514047697186,
+          "std": 0.0,
+          "median": 116.37514047697186,
+          "n_finite": 1
+        },
+        "hessian_trace": {
+          "mean": 595.2961242670814,
+          "std": 0.0,
+          "median": 595.2961242670814,
+          "n_finite": 1
+        },
+        "sec_per_epoch": {
+          "mean": 1.077831449996059,
+          "std": 0.0,
+          "median": 1.077831449996059,
+          "n_finite": 1
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "diverged": false,
+            "val_acc": 0.5591,
+            "val_loss": 1.223498779296875,
+            "lambda_max": 116.37514047697186,
+            "hessian_trace": 595.2961242670814,
+            "sec_per_epoch": 1.077831449996059
+          }
+        ]
+      },
+      "3x": {
+        "lr_mult": 3.0,
+        "lr": 0.15000000000000002,
+        "div_rate": 0.0,
+        "val_acc": {
+          "mean": 0.6146,
+          "std": 0.0,
+          "median": 0.6146,
+          "n_finite": 1
+        },
+        "val_loss": {
+          "mean": 1.0731568908691407,
+          "std": 0.0,
+          "median": 1.0731568908691407,
+          "n_finite": 1
+        },
+        "lambda_max": {
+          "mean": 64.37320076394826,
+          "std": 0.0,
+          "median": 64.37320076394826,
+          "n_finite": 1
+        },
+        "hessian_trace": {
+          "mean": 394.2942212273677,
+          "std": 0.0,
+          "median": 394.2942212273677,
+          "n_finite": 1
+        },
+        "sec_per_epoch": {
+          "mean": 1.0929382666557406,
+          "std": 0.0,
+          "median": 1.0929382666557406,
+          "n_finite": 1
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "diverged": false,
+            "val_acc": 0.6146,
+            "val_loss": 1.0731568908691407,
+            "lambda_max": 64.37320076394826,
+            "hessian_trace": 394.2942212273677,
+            "sec_per_epoch": 1.0929382666557406
+          }
+        ]
+      },
+      "5x": {
+        "lr_mult": 5.0,
+        "lr": 0.25,
+        "div_rate": 0.0,
+        "val_acc": {
+          "mean": 0.6762,
+          "std": 0.0,
+          "median": 0.6762,
+          "n_finite": 1
+        },
+        "val_loss": {
+          "mean": 0.911362319946289,
+          "std": 0.0,
+          "median": 0.911362319946289,
+          "n_finite": 1
+        },
+        "lambda_max": {
+          "mean": 37.23182239104062,
+          "std": 0.0,
+          "median": 37.23182239104062,
+          "n_finite": 1
+        },
+        "hessian_trace": {
+          "mean": 276.35034777224064,
+          "std": 0.0,
+          "median": 276.35034777224064,
+          "n_finite": 1
+        },
+        "sec_per_epoch": {
+          "mean": 1.0656619833316654,
+          "std": 0.0,
+          "median": 1.0656619833316654,
+          "n_finite": 1
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "diverged": false,
+            "val_acc": 0.6762,
+            "val_loss": 0.911362319946289,
+            "lambda_max": 37.23182239104062,
+            "hessian_trace": 276.35034777224064,
+            "sec_per_epoch": 1.0656619833316654
+          }
+        ]
+      },
+      "8x": {
+        "lr_mult": 8.0,
+        "lr": 0.4,
+        "div_rate": 0.0,
+        "val_acc": {
+          "mean": 0.7056,
+          "std": 0.0,
+          "median": 0.7056,
+          "n_finite": 1
+        },
+        "val_loss": {
+          "mean": 0.839821615600586,
+          "std": 0.0,
+          "median": 0.839821615600586,
+          "n_finite": 1
+        },
+        "lambda_max": {
+          "mean": 24.686879759654403,
+          "std": 0.0,
+          "median": 24.686879759654403,
+          "n_finite": 1
+        },
+        "hessian_trace": {
+          "mean": 259.92692087590694,
+          "std": 0.0,
+          "median": 259.92692087590694,
+          "n_finite": 1
+        },
+        "sec_per_epoch": {
+          "mean": 1.0675561333385606,
+          "std": 0.0,
+          "median": 1.0675561333385606,
+          "n_finite": 1
+        },
+        "per_seed": [
+          {
+            "seed": 0,
+            "diverged": false,
+            "val_acc": 0.7056,
+            "val_loss": 0.839821615600586,
+            "lambda_max": 24.686879759654403,
+            "hessian_trace": 259.92692087590694,
+            "sec_per_epoch": 1.0675561333385606
+          }
+        ]
+      }
+    }
+  },
+  "peak_bytes": 2151464960
+}
