@@ -1,0 +1,176 @@
+% !TEX program = pdflatex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,tikz}
+\usepackage[margin=.91in]{geometry}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{16344D}
+\definecolor{sea}{HTML}{007C78}
+\definecolor{rust}{HTML}{AC4924}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{sea}#1\par}}
+\begin{document}
+\tagline{OPTIMIZATION GEOMETRY \quad / \quad TEMPORAL AGREEMENT}
+{\Huge\bfseries\color{ink} When should we steer the\\[4pt] residual of an AdamW step?\par}
+{\large Muja Kayadan\par}
+
+\section*{Abstract}
+A step can preserve a minibatch's first-order loss change and still affect other examples. We ask whether a second training gradient, when it agrees with its own history, identifies useful directions in this space. We prove a conditional bound on terminal loss and test a causal rule across 100 runs. On CIFAR-10, adaptive steering gained 0.034 percentage points over AdamW (paired 95\% interval $[-0.174,0.242]$) and lost 0.391 points to gradient averaging. Timing showed no consistent advantage at equal mean strength.
+
+\section{A gate with memory}
+For one homogeneous ReLU channel with incoming affine parameters $a$ and outgoing weights $b$, the reparameterization $(e^u a,e^{-u}b)$ preserves the channel's contribution. Its tangent is $s=(a,-b)$. Let $g$ denote the gradient on primary minibatch A, $k$ the gradient on disjoint training minibatch B, and $v$ the AdamW displacement including weight decay. At each step and channel, form
+\[
+ Q=\Pi_{\operatorname{span}\{s,g\}^{\perp}},\qquad r=Qv,\qquad p=Qk .
+\]
+The residual $r$ can be large even when the effect of removing a known symmetry is small. The proportion $\norm r^2/\norm v^2$ measures squared movement at the selected interface. It says nothing on its own about predictive value.
+
+Store a moving average $m$ of past B gradients in parameter coordinates. Reproject it in the current frame so that historical changes along the current gauge or primary gradient have no vote. With $m_0=0$, use
+\[
+ h_t=Q_t m_t,\qquad
+ \alpha_t=c_t\left[\frac{\ip{p_t}{h_t}}{\norm{p_t}\norm{h_t}}\right]_+,\qquad
+ m_{t+1}=0.9m_t+0.1 k_t .
+\]
+The fraction is zero when either input vanishes. The cap $c_t=0.075(1+\cos(\pi t/(T-1)))$ decays from 0.15 to zero. For $p\ne0$, take
+\[
+ d=-\norm r\,p/\norm p,\qquad \delta=\alpha(d-r),\qquad v'=v+\delta .
+\]
+Otherwise $\delta=0$. The update uses the current B gradient for direction and its agreement with the past for magnitude. Only A contributes to the AdamW moments. The moving average is causal but coordinate dependent. Projecting out a gauge tangent does not imply invariance to finite rescaling.
+\newpage
+\tagline{THEORY \quad / \quad LOCAL AND TERMINAL LOSS}
+\section{What survives a sequence of steps?}
+Since $0\le\alpha\le c\le1$, the residual after intervention is a convex combination of two vectors of equal length. Orthogonality and Cauchy--Schwarz give
+\[
+ \ip g{v'}=\ip g v,\quad \ip s{v'}=\ip s v,\quad
+ \norm{v'}\le\norm v,\quad -\ip k\delta=\alpha G,\qquad
+ G=\norm r\norm p+\ip p r\ge0 .
+\]
+The primary equality concerns a directional derivative. Curvature can change the actual loss. For any other gradient $z$,
+\[
+ \ip z\delta \le \underbrace{\norm{Q(z-k)}\norm{\delta}}_{M(z)}-\alpha G .
+\]
+This inequality sums with arbitrary nonnegative weights over channels and times. Each local comparison uses the AdamW proposal at the visited state. Independent training paths visit different states.
+
+\subsection*{A conditional comparison of endpoints}
+Fix the random inputs to training. Let $J_t$ be the terminal loss obtained by steering the first $t$ updates and then using ordinary AdamW for the remaining steps. Include optimizer moments and model buffers in the state. Two consecutive hybrid paths coincide up to the decision at step $t$. For that decision let $z_{ti}$ be a linear approximation to the loss of the entire remaining AdamW run with respect to next-state parameters in channel $i$. Assume a joint remainder bound
+\[
+ J_{t+1}-J_t\le R_t+\sum_i\ip{z_{ti}}{\delta_{ti}} .
+\]
+The remainder allows interactions between channels. Summation yields
+\[
+ \boxed{\displaystyle J_T-J_0\le\sum_{t<T}\left[R_t+
+ \sum_i\big(M_{ti}(z_{ti})-\alpha_{ti}G_{ti}\big)\right].}
+\]
+If total reference gain exceeds total mismatch plus remainder, steering strictly improves terminal loss. Lean checks the algebra under the displayed assumption. The experiment neither measures these continuation gradients nor certifies that margin. The result gives no ordering of classification accuracy or comparison with gradient averaging.
+
+\subsection*{Why agreement alone cannot certify improvement}
+Take $r=e_1$ and $p=h=e_2$ in a two-dimensional residual space. Agreement is maximal and $\delta=-c(e_1+e_2)$. A linear continuation loss with gradient $-e_2$ increases by $c$ for any positive cap, even as B's linear loss falls by $c$. History can be consistent and point away from future benefit.
+\newpage
+\tagline{DESIGN \quad / \quad PAIRED TRAINING}
+\section{Separating timing from average strength}
+We use the same training and validation partitions across methods. A fixed permutation with seed 9103 reserves 10\% of each training set for validation. The official test sets enter only after the last epoch of each run. The datasets have been used in related studies, so fresh seeds provide replication over training randomness on familiar tasks.
+
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+ & Fashion-MNIST & CIFAR-10\\\midrule
+Model & Four-convolution classifier & ResNet9\\
+Selected path & ReLU classifier & First BN--ReLU to next conv.\\
+Train / validation & 54,000 / 6,000 & 45,000 / 5,000\\
+Epochs / updates & 6 / 636 & 15 / 1,320\\
+Initial rate / decay & 0.0015 / 0.0001 & 0.002 / 0.01\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each seed from 13000 through 13009 pairs initialization and main batch order. A contains up to 512 examples. B takes 128 examples half a permutation away from A, with independent CIFAR augmentation. Examples can recur across steps. Only A updates running normalization statistics. Learning rates decay by epoch on a cosine schedule.
+
+\textbf{AdamW} uses A alone. \textbf{Averaging} uses $0.8g+0.2k$ throughout the model before moment accumulation. \textbf{Fixed} uses the full cap. \textbf{Adaptive} uses the positive cosine rule. \textbf{Replay} applies the corresponding adaptive run's mean coefficient for each epoch and channel at every update in that epoch. Replay is an offline control. It uses training information from later in the epoch. The validity mask can suppress some replay coefficients and the method matches neither correction energy nor direction.
+
+The primary comparison uses final CIFAR-10 accuracy. Evidence for superiority requires both paired 95\% Student intervals against AdamW and averaging to lie above zero. We also enumerate all $2^{10}$ sign flips of the paired differences as a sensitivity check under sign symmetry. Other comparisons are descriptive. Intervals quantify variation across seeds on these splits.
+
+\textbf{Execution.} One RTX 5070 runs PyTorch 2.15.0 with CUDA 13.2 and BF16 autocast during training. The main runs enable cuDNN benchmarking and TF32, so identical seeds need not reproduce individual trajectories exactly. Times include validation and exclude test evaluation and special probes. Run order rotates subject to adaptive preceding replay. No method receives a separate rate search.
+
+\textbf{Numerics.} We project twice, clip cosine to $[0,1]$, and skip rows when $\norm p\le10^{-6}\norm k+10^{-12}$ or $\norm r\le10^{-12}$. Tiny axes are treated as zero. Lean works in exact real inner-product spaces. Tests cover degenerate history, changing frames, replay and slope conservation.
+\newpage
+\tagline{RESULTS \quad / \quad FINAL TEST PERFORMANCE}
+\section{Does the gate improve generalization?}
+All 100 runs finished. Each cell below averages ten seeds. Accuracy is in percent, loss is cross-entropy, and time is in seconds per run. Replay time excludes generating its adaptive schedule.
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+&\multicolumn{3}{c}{CIFAR-10}&\multicolumn{3}{c}{Fashion-MNIST}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method&Accuracy&Loss&Time&Accuracy&Loss&Time\\\midrule
+AdamW &86.120&.4064&16.66&79.869&.5464&2.48\\
+Averaging &\textbf{86.545}&\textbf{.3918}&20.33&\textbf{80.109}&\textbf{.5421}&3.19\\
+Fixed &86.084&.4090&21.37&79.778&.5494&4.81\\
+Replay &86.134&.4072&21.33&79.920&.5457&4.73\\
+Adaptive &86.154&.4048&21.32&79.725&.5495&4.30\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tagline{Adaptive minus control in percentage points}
+\begin{center}
+\begin{tikzpicture}[x=6.3cm,y=0.48cm,font=\small]
+\draw[gray,dashed] (0,0.6)--(0,9.4);
+\foreach \x in {-.6,-.4,-.2,0,.2}{
+\draw[gray!25] (\x,.6)--(\x,9.4);
+\node[below] at (\x,.6) {$\x$};}
+\node[anchor=west] at (-1.09,10){\textbf{CIFAR-10}};
+\node[anchor=west] at (-1.09,5){\textbf{Fashion-MNIST}};
+\node at (.40,10){Mean};
+\node at (.64,10){W/T/L};
+\foreach \y/\name/\m/\l/\u/\w/\c in {
+9/AdamW/0.034/-.174/.242/7-0-3/sea,
+8/Averaging/-0.391/-.597/-.185/1-0-9/rust,
+7/Fixed/0.070/-.145/.285/6-0-4/sea,
+6/Replay/0.020/-.192/.232/5-0-5/sea,
+4/AdamW/-0.144/-.349/.061/3-0-7/sea,
+3/Averaging/-0.384/-.586/-.182/0-1-9/rust,
+2/Fixed/-0.053/-.270/.164/4-0-6/sea,
+1/Replay/-0.195/-.349/-.041/2-1-7/rust}{
+\node[anchor=west] at (-1.09,\y){\name};
+\draw[\c,line width=1.1pt] (\l,\y)--(\u,\y);
+\fill[\c] (\m,\y) circle (2.3pt);
+\node at (.40,\y){$\m$};
+\node at (.64,\y){\w};}
+\end{tikzpicture}
+
+{\small Lines show paired 95\% intervals. W/T/L counts wins, ties and losses.}
+\end{center}
+CIFAR-10 accuracy was inconclusive against AdamW ($p=.723$ by sign flips). Averaging won by 0.391 points on CIFAR-10 and 0.384 on Fashion ($p=.0039$ each). Adaptive steering did reduce CIFAR-10 test loss against AdamW by 0.00167 on average (95\% interval for the reduction $[0.00044,0.00289]$). This secondary result did not replicate on Fashion. Averaging had lower CIFAR-10 loss on all ten seeds.
+
+\textbf{Scale of intervention.} On CIFAR-10 the residual held 78.97\% of squared interface movement. The gate was active on 54.0\% of channel-steps. Its mean coefficient was 0.00824 against 0.075 for fixed steering. Replay matched coefficients to a relative discrepancy below $10^{-6}$ on average, versus 3.94\% on Fashion due to invalid rows. Timing showed no reliable CIFAR-10 advantage over replay.
+\newpage
+\tagline{DIAGNOSTICS \quad / \quad PERSISTENCE}
+\section{Does agreement predict when to act?}
+Fix a channel and a sequence of states. Let $B_t=\ip{z_t}{r_t-d_t}$ be the first-order benefit of a full turn for an evaluation gradient $z_t$, with zero benefit for a skipped target. The advantage of adaptive timing over constant strength $\bar\alpha$ is exactly
+\[
+ \sum_t(\alpha_t-\bar\alpha) B_t =
+ \sum_t(\alpha_t-\bar\alpha)(B_t-\bar B).
+\]
+Positive covariance is necessary and sufficient for local gain. In Lean, \texttt{timing\_identity} compares proposals at identical states. Replay training can diverge from those states.
+
+On ten additional seeds (13100--13109) we computed $z_t$ on 512 validation images at the base proposal for the first 21 updates. Summing over channels and steps, the mean timing advantage was $-0.000310$ on CIFAR-10 and $-0.000080$ on Fashion. It was positive on three and four seeds respectively. Neither task shows consistent early targeting.
+
+\subsection*{Following one correction}
+After 20 adaptive updates, we copied the complete model and optimizer just before correction 21. We applied the correction to one copy and ran both with ordinary AdamW on identical future batches. We used deterministic algorithms, disabled TF32 and computed global max pooling by reducing flattened spatial coordinates. Values below are mean full-validation loss reductions multiplied by 1,000. Parentheses count improvements out of ten.
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Later updates & 0 & 1 & 5 & 20 & 50\\\midrule
+CIFAR-10 & 0.003 (7)&0.174 (6)&0.051 (4)&$-3.261$ (6)&15.957 (6)\\
+Fashion &0.123 (9)&0.121 (8)&0.104 (6)&$-0.653$ (2)&$-4.126$ (3)\\
+\bottomrule
+\end{tabular}
+\end{center}
+At lag 50 the paired standard deviations in these units were 40.03 and 7.47. Both 95\% intervals include zero. Early gains can reverse. This single fork leaves later training phases untested.
+
+In the main grid the adaptive update reduced validation loss in 100 of 150 CIFAR-10 and 36 of 60 Fashion epoch-start probes (256 examples each, including first-step ties). Mean normalized slope error $\sum_t|\ip{g_t}{\delta_t}|/\sum_t\norm{g_t}\norm{v_t}$ was $4.48\times10^{-8}$ and $9.24\times10^{-8}$ respectively, using realized interface changes. The experiments support preservation of primary slope but give no reason to prefer this gate for final accuracy.
+
+\tagline{Relation to prior work}
+{\small \href{https://arxiv.org/abs/1703.04782}{Baydin et al.} adapt learning rates by hypergradients. \href{https://arxiv.org/abs/1812.02224}{Du et al.} weight auxiliary losses by cosine similarity. \href{https://arxiv.org/abs/2104.09937}{Shi et al.} optimize inter-domain gradient matching. Our narrower contribution combines reprojected history with residual-only steering, a formal timing criterion and paired tests of persistence. We make no priority claim for gradient agreement itself.}
+\end{document}

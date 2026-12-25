@@ -1,0 +1,45 @@
+\section{Related work and scope}
+
+\paragraph{Angular momentum in training.}
+\href{https://arxiv.org/abs/2601.22257}{Silverstein, Kunin and Shyam
+(2026, Sec.~3.3, Fig.~2)} already describe how conserved angular momenta
+can hinder descent. Their attention model has joint rotations that leave
+the network output unchanged. They also study a noisy circular valley
+where zero-initialized momentum stays radial. A center estimated from
+training history carries no such symmetry guarantee. A direction tangent
+to its sphere can increase or decrease the loss.
+
+\href{https://arxiv.org/abs/2105.02716}{Tanaka and Kunin (2021)}
+show how the learning rule can break a symmetry of the loss.
+\href{https://arxiv.org/abs/2405.12888}{Marcotte, Gribonval and
+Peyr\'e (2024, Thm.~4.1)} derive time-weighted rotational conservation
+laws for linear networks with momentum.
+\href{https://arxiv.org/abs/1903.04100}{Fran\c{c}a et al.} analyze
+heavy ball as a conformal symplectic discretization, and
+\href{https://doi.org/10.1007/s10915-015-0062-z}{Bhatt, Floyd and Moore
+(2016)} show that damped Verlet schemes can reproduce angular momentum
+dissipation in central interactions. We use these ideas to distinguish a
+structural decay law from a prescribed target.
+
+\paragraph{What is controlled.}
+\href{https://arxiv.org/abs/2006.08217}{AdamP} removes radial motion
+for selected weights. The
+\href{https://arxiv.org/abs/2305.17212}{rotational wrapper of Kosson
+et al.} normalizes projected steps by a running root mean square and
+restores the weight norm.
+\href{https://arxiv.org/abs/2602.05136}{AdamO} and
+\href{https://arxiv.org/abs/2608.21024}{RODE} give radial and
+directional components separate update rules. These precedents constrain
+the interpretation of any gain from projection alone.
+
+For a small displacement $u$ at fixed center and radius $R>0$, the
+angle changes to first order by $\|u_\perp\|/R$, whereas the area of the
+parallelogram spanned by the radius vector and $u$ is
+$R\|u_\perp\|$. Doubling $R$ at fixed tangential speed halves the
+first quantity and doubles the second.
+\href{https://doi.org/10.5281/zenodo.25541331}{Kayadan's magnetic
+optimizers} steer velocity or perturb the scaled
+\href{https://arxiv.org/abs/1711.05101}{AdamW} direction. Here we ask
+whether feeding back the area measured about a moving reference adds
+value beyond changing the step length or the tangential gain. We claim
+no priority for projection, rotation or the obstruction to convergence.

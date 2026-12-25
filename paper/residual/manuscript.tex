@@ -1,0 +1,243 @@
+% !TEX program = pdflatex
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage[margin=0.98in,headheight=14pt]{geometry}
+\usepackage{tikz}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{16344D}
+\definecolor{sea}{HTML}{007C78}
+\definecolor{rust}{HTML}{AC4924}
+
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\begin{document}
+{\Huge\bfseries\color{ink} Can a second minibatch steer\\[4pt] the residual of an AdamW step?\par}
+{\large First-order preservation and transfer to unseen examples\par}
+{\large Muja Kayadan\par}
+
+\section*{Abstract}
+A large part of an adaptive displacement can be orthogonal to both a known scale symmetry and the current loss gradient. We study whether a separate training minibatch can direct this component toward lower unseen loss. We give a machine-checked solution to a constrained linear optimization problem, an exact formula for the change in displacement energy, and a deterministic bound on transfer to another gradient. In 15-epoch CIFAR-10 training the correction lowered one-step validation loss in 62 of 75 probes but changed final test accuracy by $-0.252$ percentage points relative to AdamW (paired 95\% interval $[-0.570,0.066]$). Simply averaging the two gradients gave better mean accuracy than steering on both image tasks.
+
+\section{Which part of an update is available?}
+Consider a single hidden channel with incoming affine parameters $a$, including its bias, and outgoing weights $b$. The ReLU scaling orbit $(e^t a,e^{-t}b)$ leaves predictions unchanged for a compensated path. Its tangent is $s=(a,-b)$. Use a disjoint collection of such channels. In each block let $P$ be orthogonal projection onto the gauge axis, $H=I-P$, and let $g$ denote the primary batch gradient. Define
+\[
+ h=Hg,\qquad Q=H-\Pi_h,\qquad
+ v=\underbrace{Pv}_{\text{gauge}}+\underbrace{\Pi_h v}_{\text{normal}}+
+ \underbrace{Qv}_{\text{residual }r}.
+\]
+Here $\Pi_h$ projects onto the line through $h$, with zero projection for a zero axis. The complete AdamW displacement $v$ includes weight decay. The normal can point uphill. Both $g$ and the gauge axis are orthogonal to the residual. A step along it can still change the predictions of individual examples.
+
+In our symmetry study, $\sum_t\norm{r_t}^2/\sum_t\norm{v_t}^2$ averaged 79.44\% at the first normalization-to-convolution interface of CIFAR-10 ResNet-9 on the combined projection and rotation trajectories. The denominator covers only that interface. The present experiment remeasures it along different trajectories.
+
+\textbf{Design choice.} We retain the gauge component and change only $r$. Thus even an imperfect gradient with $Pg\ne0$ has the same inner product with the corrected step. A second training batch supplies a direction within the tangent space of a local loss level. The resulting operation is a controlled interpolation. It can change length, which motivates a matched-length control.
+\clearpage
+\section{A constrained steering rule}
+Let $k$ be the gradient on a disjoint reference batch at the same weights. Write $p=Qk$. The displacement in the residual space minimizing $\ip{k}{w}$ over $\norm w\leq\norm r$ can be chosen as
+\[
+ t=\begin{cases}-\norm r\,p/\norm p & p\ne0,\\r & p=0.\end{cases}
+ \qquad
+ \Delta=\alpha(t-r),\qquad v'=v+\Delta,\quad 0\leq\alpha\leq1 .
+\]
+Indeed $\ip{k}{w}=\ip{p}{w}\geq-\norm p\norm r$ by Cauchy--Schwarz and $t$ attains the bound. The constraint is per channel, giving a separable solution under those budgets. Only the endpoint is the full linear minimizer. The scheduled blend uses a fraction of that turn.
+
+\textbf{Three exact identities.} Put $G=\norm p\norm r+\ip k r\geq0$. Since $\Delta$ belongs to the range of $Q$, the primary slope and gauge projection are unchanged. Taking inner products and expanding the squared norm yields
+\begin{align}
+ \ip g {v'}&=\ip g v,\qquad Pv'=Pv,\\
+ \ip k {v'}-\ip k v&=-\alpha G,\\
+ \norm{v'}^2&=\norm v^2-\alpha(1-\alpha)\norm{t-r}^2.
+\end{align}
+The last identity follows from $\norm t=\norm r$ and orthogonality of $v-r$ to the update difference. A strict improvement in the reference slope can occur even if the reference loss increases after the step. The slope is relative to the AdamW proposal.
+
+\section{A sufficient condition for transfer}
+Let $z$ denote a third gradient, for instance the derivative of population risk when defined. Since $\ip{z-k}\Delta=\ip{Q(z-k)}\Delta$, we obtain
+\[
+ \boxed{\ip z {v'}-\ip z v\leq-\alpha G+
+ \norm{Q(z-k)}\norm\Delta.}
+\]
+If the right side is negative, the unseen slope improves. Summing the block bounds gives a sufficient test for the whole interface. Disagreement outside the residual space drops out. If $z$ is unknown the bound is an analysis tool, not an observable training signal.
+
+For a differentiable unseen loss with $L$-Lipschitz gradient on the relevant segments, integration along the segment from $x+v$ to $x+v'$ adds at most $L(\norm v+\norm\Delta/2)\norm\Delta$ to the slope bound on the loss difference. This analytical extension requires smoothness and uses the full model displacement. It need not hold across ReLU boundaries.
+
+\textbf{Formal scope.} The 31 new Lean theorems cover the pointwise laws, budget optimality, a counterexample, oracle regret and sufficient mean and RMS error margins for finite reference distributions. The full library builds with 141 public theorems. The formal results concern real inner-product spaces. The finite-step smoothness extension and the experiments are outside the Lean proof.
+\clearpage
+\section{How accurate must the reference gradient be?}
+Write $t_k$ for the target from $k$, and $t_z$ for an oracle with access to the evaluation gradient $z$. Both candidates use the same primary data, model state, residual budget $R=\norm r$ and interpolation coefficient $\alpha$. The oracle comparison measures how much a noisy linear objective costs, an instance of the decision problem studied by \href{https://arxiv.org/abs/1710.08005}{Elmachtoub and Grigas}.
+
+\textbf{Oracle regret.} Write $v'_k$ and $v'_z$ for the corresponding corrected steps. Then
+\[
+ 0\leq \ip z {v'_k-v'_z}
+ \leq 2\alpha R\norm{Q(z-k)} .
+\]
+The lower bound is optimality for $z$. For the upper bound, $\ip k {t_k-t_z}\leq0$ by optimality for $k$. Since the difference of targets is admissible, the remaining term is at most $\norm{Q(z-k)}\norm{t_k-t_z}\leq2 R\norm{Q(z-k)}$. Multiply by $\alpha$.
+
+\textbf{Expected improvement.} Condition on the primary batch and optimization state. Keep $\alpha>0$ fixed. Let $z$ now denote a population gradient and $G_z=\norm{Qz}R+\ip z r$. For a random reference gradient $K$, taking expectations gives
+\[
+ \mathbb E\ip z{v'_K-v}
+ \leq -\alpha G_z + 2\alpha R\,\mathbb E\norm{Q(z-K)}.
+\]
+The oracle advantage must exceed the error term to certify an improvement by this bound. For a finite weighted distribution the same inequality follows by summing the pointwise regret bounds. Replacing the mean projected norm by its root mean square gives a sufficient condition under arbitrary finite sampling laws. This result uses a fixed blend across reference draws. Numerical gates dependent on $K$ would require weighting each draw's gain and error by the effective blend.
+
+Suppose, additionally, that $K$ averages $m$ conditionally independent, identically distributed gradients $Y_i$ with conditional mean $z$ and $\mathbb E\norm{Q(Y_i-z)}^2=\sigma_Q^2<\infty$. Cross terms vanish by conditional independence. Cauchy--Schwarz gives $\mathbb E\norm{Q(z-K)}\leq\sigma_Q/\sqrt m$. For $G_z>0$ a sufficient sample size for a strictly improved expected slope is
+\[
+ \boxed{m>\left(2R\sigma_Q/G_z\right)^2 .}
+\]
+This last argument is analytical. It assumes a fresh reference sample and an unbiased gradient. Dataset reuse, sampling without replacement, train-mode batch normalization and a changing model can invalidate these assumptions. We do not use this threshold to predict test accuracy.
+
+\textbf{Why no universal guarantee exists.} For any nonzero correction, choose $z=\Delta$. Then $\ip z \Delta=\norm\Delta^2>0$. A linear evaluation objective with that gradient strictly prefers the original step. This counterexample and the positive transfer bound delimit the claim.
+\clearpage
+\section{Why compare both length and direction?}
+Let $u=r+\alpha(t-r)$. Among residuals $w$ in the tangent space satisfying
+\[
+ \norm w\leq\norm u,\qquad\norm{w-r}\leq\norm{u-r},
+\]
+$u$ minimizes the reference slope. The two budgets are induced by the selected blend and therefore depend on $k$. This is a conditional optimum. It does not select $\alpha$.
+
+\textit{Argument.} The two balls imply $\ip u{w-u}\leq0$ and $\ip{u-r}{w-u}\leq0$. Combine their supporting normals using
+$\alpha t=\alpha u+(1-\alpha)(u-r)$.
+For $\alpha>0$, nonzero $r$ and nonzero $p$, $t$ is a negative multiple of $p$, so $\ip k{w-u}\geq0$. The remaining cases have zero budget for the change or zero projected work. \hfill$\square$
+
+\begin{center}
+\begin{tikzpicture}[scale=1.13,>=stealth,font=\small]
+\fill[sea!8] (0,0) circle (1.5);
+\fill[rust!9] (2,0) circle (1.20416);
+\begin{scope}
+\clip (0,0) circle (1.5);
+\fill[sea!25] (2,0) circle (1.20416);
+\end{scope}
+\draw[sea] (0,0) circle (1.5);
+\draw[rust] (2,0) circle (1.20416);
+\draw[gray,dashed] (0,0)--(2,0);
+\draw[->,thick,ink] (0,0)--(1.2,.9);
+\draw[->,thick,ink] (2,0)--(1.2,.9);
+\draw[->,thick,ink,dashed] (2,0)--(1.2,-.9);
+\fill (0,0) circle (1.4pt) node[below left]{0};
+\fill (2,0) circle (1.4pt) node[right]{$r$};
+\fill (1.2,.9) circle (1.4pt) ;\draw[thin,gray] (1.2,.9)--(1.6,1.5) node[above,black]{$u$};
+\fill (1.2,-.9) circle (1.4pt) ;\draw[thin,gray] (1.2,-.9)--(1.6,-1.5) node[below,black]{mirror};
+\fill (1.5,0) circle (1.4pt) ;\draw[thin,gray] (1.5,0)--(.65,-.55) node[below,black]{shrink};
+\node[anchor=west,align=left,text width=5.1cm] at (3.65,0) {The shaded intersection contains the alternatives. Reflection preserves both distances. Radial contraction preserves length and uses less travel. The diagram is schematic.};
+\end{tikzpicture}
+\end{center}
+{\small\textbf{Figure 1.} In residual coordinates the two spheres are centered at zero and at the original residual. The vertical coordinate depicts the component perpendicular to $r$.}
+
+\textbf{Controls.} The mirror uses $2\Pi_r u-u$. Shrink uses $\norm u\,r/\norm r$ when $r\ne0$. A degenerate row gets no correction. Both consume the same reference gradient. Along different training paths, matching applies locally at each arm's own state.
+
+\textbf{Prior work.} \href{https://arxiv.org/abs/2001.06782}{Yu et al. (2020)} project conflicting task gradients. \href{https://arxiv.org/abs/1910.07104}{Farajtabar et al. (2020)} use orthogonality to protect learned outputs in continual learning. \href{https://arxiv.org/abs/2104.09937}{Shi et al. (2022)} study cross-domain gradient alignment. Our experiment holds a particular AdamW slope fixed, optimizes a second linearized objective under residual budgets and measures a third outcome. We study within-dataset transfer without claiming priority for gradient projection or evidence of domain generalization.
+\clearpage
+\section{A test with an observable third gradient}
+We generated 100 independent teacher--student problems, each with eight Gaussian input coordinates, twelve ReLU units and three classes. Teacher parameters are independent centered Gaussians with standard deviation 0.4. The teacher's largest logit assigns the label. A student initialized at standard deviation 0.25 takes one Adam step with learning rate 0.002 and zero weight decay. The primary batch has 64 examples. We take nested reference batches from a separate pool and measure transfer on 4,096 fresh examples per problem. The fixed blend is 0.15. Calculations use CPU float64.
+
+\begin{center}
+\begin{tabular}{rrrrrr}\toprule
+Reference & Reference & Held-out & Bound & Better & Lower\\
+examples & gain & gain & sufficient & slope & loss\\\midrule
+16 & 8.96 & 1.89 & 6 & 98 & 98\\
+64 & 5.73 & 2.83 & 49 & 100 & 100\\
+256 & 4.43 & 3.51 & 97 & 100 & 100\\
+1,024 & 4.11 & 3.86 & 100 & 100 & 100\\\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 1.} Mean first-order gains in units of $10^{-4}$. Positive gain means a smaller slope than the uncorrected proposal. Counts are out of 100 paired starts. The last column compares finite loss after both steps on identical unseen examples. The third gradient is an empirical estimate.}
+
+\begin{center}
+\begin{tikzpicture}[x=2.7cm,y=.39cm,font=\small\sffamily]
+\foreach \x/\n in {0/16,1/64,2/256,3/1024}
+{\node[below] at (\x,0){\n};}
+\foreach \y in {0,2,4,6,8,10}{
+\draw[gray!25] (-.12,\y)--(3.15,\y);
+\node[left] at (-.12,\y){\y};}
+\draw[thick,rust] (0,8.96)--(1,5.73)--(2,4.43)--(3,4.11);
+\draw[thick,sea] (0,1.89)--(1,2.83)--(2,3.51)--(3,3.86);
+\foreach \x/\a/\b in {0/8.96/1.89,1/5.73/2.83,2/4.43/3.51,3/4.11/3.86}{
+\fill[rust] (\x,\a) circle(1.65pt);
+\fill[sea] (\x,\b) circle(1.65pt);}
+\node[rust] at (1.28,8.85){Reference};
+\node[sea] at (1.4,1.2){Held out};
+\node at (1.5,-1.75){Reference examples (log scale)};
+\end{tikzpicture}
+\end{center}
+{\small\textbf{Figure 2.} Mean slope gains from Table 1. The reference batch looks most promising at its smallest size, precisely where its gain transfers least well.}
+
+\textbf{Interpretation.} The optimizer selects a direction using the reference gradient itself. Noise can therefore improve the apparent gain on that batch. Increasing reference size narrowed this gap here. The bound is sufficient and can be conservative. Even at 16 examples, the held-out slope improved much more often than the bound certified. The rows reuse starts and inputs. These results describe the first step of a specified random model.
+
+Using the held-out gradient to score a hypothetical oracle after the experiment gives mean gain $4.02\times10^{-4}$. Mean regret dropped from $2.13\times10^{-4}$ to $0.16\times10^{-4}$ across the size range. The corresponding mean bounds were $15.63\times10^{-4}$ and $2.18\times10^{-4}$. The maximum absolute primary slope change over 400 trials was below $2.2\times10^{-19}$.
+\clearpage
+\section{Do local advantages survive training?}
+\textbf{Data and architecture.} We reuse the symmetry study's \href{https://www.cs.toronto.edu/~kriz/cifar.html}{CIFAR-10} ResNet-9 and \href{https://arxiv.org/abs/1708.07747}{Fashion-MNIST} convolutional network. The latter uses a ReLU at the hidden classifier. The CIFAR interface contains the first batch-normalization affine parameters and the corresponding input-channel slices of the next convolution. On Fashion it contains the hidden classifier's incoming weights, bias and outgoing weights. All other parameters follow ordinary AdamW in the guided arm.
+
+\textbf{Sampling.} Reserve the first tenth of a seed-9103 permutation of the training set for validation. Shuffle the remaining data each epoch. For primary batches A of up to 512, take a disjoint B of 128 from the same permutation half a dataset away, wrapping around. B examples can recur as primary examples in other steps. A and B receive separate augmentation streams on CIFAR. The extra forward pass uses batch statistics without advancing running buffers. Test labels never influence training, method settings or model selection.
+
+\begin{center}
+\begin{tabular}{lll}\toprule
+Arm & AdamW moment input & Additional operation\\\midrule
+AdamW & $g$ & None, A only\\
+Average & $0.8g+0.2k$ & Ordinary two-batch averaging\\
+Guide & $g$ & Replace $r$ with $u$\\
+Mirror & $g$ & Reflect $u$ around $r$\\
+Shrink & $g$ & Match $\norm u$ along $r$\\\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 2.} Every arm except AdamW computes both full gradients. Average uses the extra information throughout the network. Its weights stay fixed even for a shorter final primary batch.}
+
+The initial blend of 0.15 decays to zero by a cosine over updates. All arms use cosine learning rates, FP32 parameters and BF16 autocast. CIFAR uses 15 epochs at initial rate 0.002 and decay 0.01. Fashion uses six epochs at 0.0015 and decay 0.0001. Seeds 12100--12104 pair data order and initialization across arms, with cyclically shifted execution order. GPU time includes validation and device statistics but excludes the extra probe checks and test scoring. The hardware was one RTX 5070 with PyTorch 2.15.0+cu132. Kernel selection can vary.
+
+\textbf{One-step checks.} On the first step of each epoch of Guide, evaluate a disjoint slice of 256 validation images in evaluation mode at both the ordinary proposal from that state and its guided counterpart. Continue from the guided value regardless of either loss. We group these repeated measurements by training seed. They compare nearby steps along one trajectory. Independent AdamW runs measure the accumulated difference.
+
+\textbf{Inference.} The primary endpoint is final CIFAR-10 accuracy against AdamW. Report nominal paired Student intervals and exact two-sided sign flips under exchangeability. The remaining comparisons are exploratory. Five paired seeds allow a minimum exact two-sided probability of 0.0625. Intervals describe initialization and order variation on fixed datasets.
+\clearpage
+\section{Results}
+\begin{center}
+\begin{tabular}{llrrrr}\toprule
+Task & Arm & Accuracy (\%) & SD (pp) & Test loss & Seconds\\\midrule
+CIFAR-10 & AdamW &86.426&0.232&0.4014&18.07\\
+& Average &86.598&0.398&0.3922&21.69\\
+& Guide &86.174&0.356&0.4030&22.84\\
+& Mirror &86.290&0.421&0.4034&23.07\\
+& Shrink &86.318&0.233&0.4024&23.25\\\midrule
+Fashion & AdamW &79.696&0.836&0.5483&2.75\\
+& Average &80.506&0.615&0.5328&3.18\\
+& Guide &79.706&0.501&0.5484&4.15\\
+& Mirror &79.836&0.800&0.5474&4.12\\
+& Shrink &79.730&0.609&0.5481&4.11\\\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 3.} Means over five paired seeds per dataset with sample SD in percentage points. All 50 runs completed. The separate Fashion confirmation uses ten further seeds.}
+
+\textbf{Where the signal went.} On guided trajectories the residual accounted for 78.90\% of squared proposal length at the CIFAR interface and 74.03\% on Fashion. The correction itself consumed only 2.69\% and 2.78\% in squared length relative to that proposal. Reference slopes improved on average on 99.92\% and 99.81\% of steps, respectively. The blend reaches zero at the final step. Across these ten runs the maximum of $\sum_t|\ip{g_t}{\Delta_t}|/\sum_t(\norm{g_t}\norm{v_t})$ was below $1.61\,10^{-7}$, using actual rounded interface displacements. This measures accumulated absolute error against a norm scale.
+
+Guide lowered held-out loss in 62/75 CIFAR and 21/30 Fashion probes. Mean loss reductions were 0.001698 and 0.000695, with sample SD of seed means 0.000325 and 0.000305. Every seed had a positive mean. Probe observations share training histories and cannot be counted as independent replications.
+
+\textbf{Final outcomes.} CIFAR test changes from AdamW were $-0.01,0,-0.36,-0.61,-0.28$ points ($p=0.125$). Guide cost 4.77 extra seconds $[4.01,5.54]$. Its mean accuracy deficit against Average was 0.424 points $[0.168,0.680]$. Guide minus Mirror was $-0.116$ points $[-0.550,0.318]$ and Guide minus Shrink was $-0.144$ points $[-0.384,0.096]$. There is little evidence that the direction selected by B improved the endpoint.
+
+On Fashion, Guide minus AdamW was $+0.010$ points $[-0.460,0.480]$. Guide minus Average was $-0.800$ points $[-1.003,-0.597]$. The exact two-sided sign-flip probability against Average was 0.0625 on each task. The narrow Student intervals rely on a distributional assumption that is difficult to check at this sample size.
+\clearpage
+\section{Interpretation}
+\textbf{Fresh-seed confirmation.} The 0.800-point Fashion gap prompted a separate, fixed replication on seeds 12200--12209. We retained the same split, networks, schedules, blend and optimizer settings. Guide minus Average test accuracy was the follow-up endpoint. All 30 further runs completed.
+
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Arm & Accuracy (\%) & Test loss & Seconds\\\midrule
+AdamW &80.072&0.5410&2.60\\
+Average &80.314&0.5362&3.25\\
+Guide &80.074&0.5430&4.08\\\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 4.} Fashion confirmation means over ten additional seeds on the same examples.}
+
+Guide trailed Average by 0.240 points (paired 95\% interval for Guide minus Average $[-0.449,-0.031]$, exact sign-flip $p=0.0273$). The gap shrank substantially from the initial five pairs. Against AdamW the difference was $+0.002$ points $[-0.158,0.162]$. Guide lowered loss on 52 of 60 probes, with a mean reduction of 0.00130. Immediate improvements on separate examples therefore coexist with a negligible change in final accuracy relative to AdamW. We recommend averaging when spending the extra gradient on these tasks and retaining ordinary AdamW when computation is scarce.
+
+\textbf{What changes in practice.} The correction uses projections and reductions within a single interface. The extra backward pass adds cost even when only one interface is steered. Computing a full reference gradient allows an averaging control on the same examples. The actual time differs across arms. Multiplying the reference batch size, steering additional layers, changing the blend or selecting the best epoch would change the experiment.
+
+\textbf{Limitations.} Tangency protects the current first-order prediction relative to AdamW. It does not enforce descent, make the path invariant to rescaling, protect higher-order terms, or preserve batch-normalization statistics across different trajectories. Each control matches the guided construction at its own current weights. The primary and reference streams share a finite training set, and a held-out check in evaluation mode is a different objective from train-mode cross-entropy. A stronger claim about population performance would require independent datasets and training protocols.
+
+\textbf{What to test next.} Measure how well two independent estimates of the projected reference gradient agree before spending a residual budget. Compare an agreement-based rule with uniform averaging under equal wall time. Such a data-dependent blend would require a new expectation analysis. The experiment here keeps its schedule fixed.
+
+\section*{Reproducibility and research scope}
+The Lean module \texttt{CosmicLossGeometry.Residual} contains the proofs. See \texttt{src/residual.py} for the numerical implementation. The directory \texttt{experiments/optimizers/residual} contains the frozen design, CPU transfer probes, serial GPU runner, follow-up and aggregation code. Each training record identifies the base revision, exact source hashes, seed, hyperparameters and environment. Per-epoch validation records, paired differences, probe outcomes and timings are included. The raw datasets are separate.
+
+This study builds on the author's gauge decomposition and earlier work on magnetic steering and foliation geometry. Here the local tangent space supplies the feasible directions, and the second batch supplies a linear objective. No claim of priority for tangent projection or constrained linear optimization is made.
+
+\end{document}

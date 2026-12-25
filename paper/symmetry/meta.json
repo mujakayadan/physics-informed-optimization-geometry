@@ -1,0 +1,24 @@
+{
+  "slug": "symmetry-aware-residuals",
+  "title": "Symmetry-aware exploration in adaptive optimization",
+  "subtitle": "Gauge projection and magnetic steering on local loss levels",
+  "date": "2026-12-23",
+  "tags": [
+    "Optimization",
+    "Gauge symmetry",
+    "AdamW",
+    "Lean 4"
+  ],
+  "authors": [
+    "Muja Kayadan"
+  ],
+  "repoUrl": "https://github.com/mujakayadan/physics-informed-optimization-geometry",
+  "bibtexKey": "kayadan2026symmetryawareresiduals",
+  "texFile": "manuscript.tex",
+  "pdfFile": "manuscript.pdf",
+  "figureAlt": [
+    "The AdamW step splits into a scale direction, a component along the projected gradient and a residual perpendicular to both.",
+    "Loss increased on 75, 77 and 96 of 100 starts at steps 0.001, 0.01 and 0.1, versus 91, 67 and 79 with scalar lapse.",
+    "All eight paired 95% intervals for the accuracy difference between combined steering and its controls include zero."
+  ]
+}

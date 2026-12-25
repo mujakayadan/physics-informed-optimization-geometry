@@ -1,0 +1,172 @@
+% !TEX program = pdflatex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,tikz}
+\usepackage[margin=.91in]{geometry}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{16344D}
+\definecolor{sea}{HTML}{007C78}
+\definecolor{rust}{HTML}{AC4924}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{sea}#1\par}}
+\begin{document}
+\tagline{OPTIMIZATION GEOMETRY \quad / \quad CONTINUATION}
+{\Huge\bfseries\color{ink} Will a residual correction still help\\[4pt] after three AdamW updates?\par}
+{\large Muja Kayadan\par}
+\section*{Abstract}
+We simulate a short segment of training twice to predict whether a correction to an AdamW step will reduce loss on other examples. We score both paths using training data alone. A separate validation audit measures how much predictive value survives beyond the simulated horizon. In 300 CIFAR-10 decisions the forecast classified 81.0\% of gains correctly at step three and 48.7\% at step twelve. Final accuracy fell by 0.189 percentage points relative to AdamW and 0.678 relative to gradient averaging. We prove how scoring error and changes in benefit limit what a short forecast can guarantee.
+\section{A decision between two updates}
+Let $v$ be the complete AdamW displacement for minibatch A, $g$ its loss gradient and $k$ a gradient from a separate training batch B. For one ReLU channel let $s=(a,-b)$ be the scale tangent of incoming affine parameters $a$ and outgoing weights $b$. In each disjoint channel define
+\[
+ Q=\Pi_{\operatorname{span}\{s,g\}^{\perp}},\quad r=Qv,\quad
+ d=-\norm r\,Qk/\norm{Qk},\qquad \delta=\alpha(d-r).
+\]
+Set $d=r$ for zero projected reference. The candidate changes the selected interface by $\delta$ after AdamW updates the parameters and moments. The cosine envelope $\alpha_t=0.075(1+\cos(\pi t/(T-1)))$ is common to both decision rules.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\node[draw=ink,rounded corners,align=center,minimum height=1.05cm] (a) at (0,0) {AdamW\\proposal};
+\foreach \y/\name/\label/\c in {0.72/b/Base/ink,-0.72/c/Corrected/sea}{
+\node[draw=\c,text=\c,minimum width=2cm,minimum height=.75cm] (\name) at (3,\y){\label};
+\draw[->,\c] (a.east)--(\name.west);
+\foreach \j in {1,2,3}{
+\draw[->,\c] (3.95+\j*1.35-1.3,\y)--(4.75+\j*1.35-1.3,\y);
+\node[draw=\c,circle,inner sep=2pt,text=\c] at (5.0+\j*1.35-1.3,\y){\j};}
+\draw[->,\c] (8.05,\y)--(8.8,\y);
+\node[anchor=west,text=\c] at (8.8,\y){Loss on C};}
+\node[ink] at (6.35,1.36){Same three future batches};
+\end{tikzpicture}
+\end{center}
+We duplicate both resulting states, including normalization buffers and optimizer moments. Each copy sees the same next three batches with the same augmentation. We accept the correction only if its copy achieves lower cross-entropy on a separate training batch C. We keep the selected \emph{current} state and discard both simulated futures. This is a binary decision about one proposed direction across all channels. It does not search the entire residual space.
+\newpage
+\tagline{THEORY \quad / \quad WHEN A SHORT FORECAST IS ENOUGH}
+\section{Error and regret of the decision}
+Write $b$ for the unmodified post-update state, $c$ for the corrected state and $F_j$ for the next $j$ ordinary updates under fixed inputs. A positive gain means that the correction helps. With training score $L_C$ and held-out criterion $L$ define
+\[
+ p=L_C(F_h b)-L_C(F_h c),\qquad
+ q_j=L(F_j b)-L(F_j c),\qquad I=\mathbf{1}_{p>0}.
+\]
+Here $h=3$ for the forecast and $h=0$ for its immediate control. The selected displacement $v'=v+I\delta$ preserves $\ip g{v'}=\ip g v$ and $\ip s{v'}=\ip s v$. For $0\le\alpha\le1$ its norm cannot increase and $\ip k{v'}\le\ip k v$. These statements concern first-order effects at the decision point.
+
+\subsection*{Two sources of forecast error}
+For $H\ge h$, triangle inequalities give
+\[
+ |p-q_H|\le
+ \underbrace{|p-q_h|}_{\text{score mismatch}}+
+ \underbrace{\sum_{j=h}^{H-1}|q_{j+1}-q_j|}_{\text{drift after the forecast}}
+ =:\varepsilon_H .
+\]
+A positive forecast greater than this budget guarantees benefit at $H$. A negative forecast below $-\varepsilon_H$ guarantees harm from the proposed correction. Even without a sign certificate the loss relative to an oracle choosing between these two options satisfies
+\[
+ 0\le \max(0,q_H)-I q_H\le |p-q_H|.
+\]
+Indeed, when signs disagree, the oracle advantage is at most the distance between forecast and outcome. A correct decision incurs zero regret.
+
+\subsection*{From one decision to a training run}
+Let $x$ follow the selector and $y$ follow ordinary AdamW from the same initial state. At each visited state $x_t$, define $q_{t,j}$ using an ordinary suffix on both alternatives. Compare hybrid runs with $t$ and $t+1$ selected updates followed by that suffix. Their terminal loss differences telescope, yielding
+\[
+ \boxed{L(y_T)-L(x_T)\ \ge\ \sum_{t<T} I_t (p_t-\varepsilon_{t,T-t-1}).}
+\]
+Only accepted corrections incur error in this bound. Use a zero forecast on skipped updates. A positive sum is sufficient for a lower terminal loss. Computing the full budget requires information beyond a short rollout. We do not assume a small drift term or certify final accuracy. Lean verifies these statements for abstract transitions and real-valued scores, with the geometric lemmas in real inner-product spaces.
+\newpage
+\tagline{DESIGN \quad / \quad TRAINING AND INDEPENDENT AUDITS}
+\section{How we measured persistence}
+Each task uses ten seeds from 14000 through 14009. A permutation with seed 9103 allocates 10\% of the training set to validation. The test split is evaluated after the last epoch. These are fresh training seeds on familiar datasets. Uncertainty across seeds does not quantify uncertainty across datasets.
+
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+& CIFAR-10 & Fashion-MNIST\\\midrule
+Network & ResNet9 & Four-convolution classifier\\
+Interface & First BN--ReLU to next conv. & ReLU classifier\\
+Train / validation & 45,000 / 5,000 & 54,000 / 6,000\\
+Epochs / updates & 15 / 1,320 & 6 / 636\\
+Initial rate / weight decay & 0.002 / 0.01 & 0.0015 / 0.0001\\
+Decisions per run & 75 & 36\\
+Audits per run & 30 & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Four arms.} AdamW uses only A (up to 512 examples). Averaging updates all moments with $0.8g+0.2k$ at every step. Both selectors use A for moments and propose a correction every 16 steps starting at zero-based index 4 within each epoch, provided 12 later steps remain. One scores immediately and one forecasts three steps. Learning rates decay by epoch on a cosine schedule. The same number of live updates entails different computational costs.
+
+\textbf{Sampling.} B takes 128 rows half a permutation ahead of A. C takes 512 rows one third ahead. At decisions these are disjoint from each other, A and the next 12 main batches. Rows can recur elsewhere during training. Only main updates advance running statistics. CIFAR uses random crop and flip, with a cloned generator for the simulated main batches. The classifier scores C in evaluation mode.
+
+\textbf{Audit.} At indices 4 and 52 of each epoch, after selection, we measure the gain on two respective validation slices of 1,024 examples at lag 3 and again at lag 12. Neither validation slice influences the decision. The next intervention is beyond this window. We compare the sign forecast with the immediate C score at the \emph{same} states and both constant decisions. A tie is classified as no improvement. Separate full training runs test each policy on its own trajectory.
+
+\textbf{Inference.} We average within seed before computing paired 95\% Student intervals. The primary prediction criterion requires positive lower limits against all three classifiers at lag 3. The primary training criterion requires positive lower limits against both baselines for final CIFAR-10 accuracy. We also enumerate $2^{10}$ paired sign flips under sign symmetry. Other outcomes are descriptive.
+\newpage
+\tagline{PREDICTION \quad / \quad 420 PAIRED DECISIONS}
+\section{The signal fades beyond the simulated horizon}
+The three-step forecast predicted the sign of CIFAR-10 validation gain correctly 243 times in 300 audits. An immediate score on the same states got 174 right. The paired advantage was 23.0 percentage points (95\% interval $[15.4,30.6]$). The lower limits against always accepting and always rejecting were 15.4 and 28.4 points. This clears the primary prediction criterion on CIFAR-10.
+
+\begin{center}\small
+\begin{tabular}{llrrrr}
+\toprule
+Task & Lag & Forecast & Immediate & Always accept & Always reject\\\midrule
+CIFAR-10 & 3 & \textbf{81.0} & 58.0 & 55.7 & 44.3\\
+& 12 & 48.7 & 53.7 & 51.3 & 48.7\\
+Fashion & 3 & \textbf{77.5} & 60.8 & 61.7 & 38.3\\
+& 12 & 48.3 & 53.3 & 57.5 & 42.5\\
+\bottomrule
+\end{tabular}
+
+Percent correct for the sign of the candidate's held-out benefit.
+\end{center}
+On Fashion, the forecast beat immediate scoring by 16.7 points at lag 3 ($[7.3,26.0]$). Its interval against always accepting narrowly included zero ($[-0.2,31.8]$). At lag 12 the forecast trailed immediate scoring by five points on both tasks.
+
+\subsection*{Which corrections kept helping?}
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Audited decisions & Accepted & Helped at 3 among accepted & Helped at both\\\midrule
+CIFAR-10 (300) & 164 & 137 & 70\\
+Fashion (120) & 69 & 58 & 31\\
+\bottomrule
+\end{tabular}
+\end{center}
+Among accepted early winners, 51.1\% on CIFAR-10 and 53.4\% on Fashion still helped at lag 12. Rejected candidates that would have helped at lag 3 also sometimes persisted (22/30 and 10/16). These pooled counts are descriptive. There is no evidence here of preferential selection for durability among early winners.
+
+\textbf{Magnitude matters.} On CIFAR-10 the mean validation gain per decision, counting abstentions as zero, was 0.000476 at lag 3. This exceeded immediate selection by 0.000323 ($[0.000223,0.000422]$). By lag 12 the forecast policy's mean gain was $-0.000105$ ($[-0.000615,0.000405]$).
+
+\textbf{Source of error.} Mean $|p-q_3|$ was 0.000328 on CIFAR-10 and 0.000293 on Fashion. Mean $|q_{12}-q_3|$ reached 0.002978 and 0.000817 respectively. These endpoint changes lower-bound the summed absolute drift. The improvement indicator changed in 137/300 and 61/120 audits.
+\newpage
+\tagline{GENERALIZATION \quad / \quad 80 COMPLETE TRAINING RUNS}
+\section{What reached the test set?}
+All runs completed on one NVIDIA RTX 5070. Each entry averages ten seeds. Accuracy is in percent, loss is cross-entropy and time is seconds including validation, excluding final test and extra audits. The latter added 9.11 seconds per CIFAR-10 forecast run and 1.03 per Fashion run.
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+&\multicolumn{3}{c}{CIFAR-10}&\multicolumn{3}{c}{Fashion-MNIST}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method&Accuracy&Loss&Time&Accuracy&Loss&Time\\\midrule
+AdamW &86.395&.3999&20.40&79.889&.5477&2.89\\
+Averaging &\textbf{86.884}&\textbf{.3877}&25.58&\textbf{80.089}&\textbf{.5408}&4.32\\
+Immediate &86.431&.4000&22.95&79.909&.5466&3.46\\
+Three-step &86.206&.4034&29.72&79.914&.5464&4.30\\
+\bottomrule
+\end{tabular}
+\end{center}
+\tagline{Three-step accuracy minus control in percentage points}
+\begin{center}\small
+\begin{tabular}{llrrr}
+\toprule
+Task & Control & Difference & Paired 95\% interval & Wins / 10\\\midrule
+CIFAR-10 & AdamW & $-0.189$ & $[-0.361,-0.017]$ & 1\\
+& Averaging & $-0.678$ & $[-0.870,-0.486]$ & 0\\
+& Immediate & $-0.225$ & $[-0.403,-0.047]$ & 2\\
+Fashion & AdamW & $+0.025$ & $[-0.094,0.144]$ & 7\\
+& Averaging & $-0.175$ & $[-0.431,0.081]$ & 3\\
+& Immediate & $+0.005$ & $[-0.194,0.204]$ & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+CIFAR-10 performance fell below both baselines (sign-flip $p=.0234$ against AdamW and $.0020$ against averaging). The three-step rule accepted 57.2\% of CIFAR candidates and 56.1\% of Fashion candidates. The immediate rule accepted 82.5\% and 76.1\%. Different acceptance rates and evolving states complicate causal attribution of final accuracy differences.
+
+\textbf{Numerical scope.} PyTorch 2.15.0 with CUDA 13.2 used deterministic algorithms, BF16 training, TF32 disabled and a flattened spatial maximum for global pooling. Tiny projected targets were skipped. The maximum candidate error $|\ip g\delta|/(\norm g\norm v)$ at the interface was below $1.2\times10^{-5}$ across both selectors. Lean verifies exact-real identities. The experiments cover one interface, one candidate family and one forecast horizon.
+
+\tagline{Contribution and context}
+{\small \href{https://arxiv.org/abs/1502.03492}{Maclaurin et al.} differentiate through training and \href{https://arxiv.org/abs/1803.09050}{Ren et al.} use validation gradients for reweighting. \href{https://arxiv.org/abs/1907.08610}{Zhang et al.} interpolate fast and slow weights. Here we compare two finite continuations for a slope-preserving decision, prove an error bound and measure the gap between short-term predictability and final accuracy. The results support this limited prediction claim. Gradient averaging remains the stronger training method in this comparison.}
+\end{document}

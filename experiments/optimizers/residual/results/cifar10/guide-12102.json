@@ -1,0 +1,232 @@
+{
+  "config": {
+    "task": "cifar10",
+    "arm": "guide",
+    "seed": 12102,
+    "epochs": 15,
+    "decay": 0.01,
+    "rate": 0.002,
+    "blend": 0.15,
+    "reference_size": 128,
+    "batch": 512,
+    "split": 9103,
+    "code": {
+      "experiments\\optimizers\\residual\\benchmark_residual.py": "07e8dbf2c2c03080245fcf50d35aea0ef0415cb53ea7f8e888f438c354a7eb7b",
+      "src\\residual.py": "e9f4c61a37bf92e9db83194d3c145434508c78da080f3d1f541b9569d250e3db",
+      "src\\symmetry.py": "020a72d8a20f0ec0e4d754694eaefab4751cfb09d9346c3745a98e878ea5e710",
+      "experiments\\optimizers\\symmetry\\benchmark.py": "8609b2e5739fc7db891f8ced55e4ffd556a7cf34446d4466c1cf8054c581b189",
+      "src\\orbital.py": "6357085b8d869f334faa98a0bbddb2606ccb2ea4025e92e7bd20cf57ee2333ea",
+      "experiments\\optimizers\\orbital\\training.py": "8ffa6bdde6901ce7b36c9372949a0bce4b7dabd0f734f95a9d16b1ea53404b08",
+      "experiments\\optimizers\\orbital\\records.py": "ad8635527e95d353d46308b23527dcad9f62bd4ffdf97326fd33d64180404a99",
+      "experiments\\optimizers\\exp1_magnetic.py": "f26492fe58829aec406178a04088dc6039e1b2d10448409b8df8571a3f361f0c",
+      "experiments\\optimizers\\exp2_symplectic_flaso.py": "4527347e7a9e65fee8cb6f8a5f5a7218ec60103b67a6b755dd30bc3e639ecbe8"
+    }
+  },
+  "hash": "e9a6a27f315b9da46aa29f9e384e656e3a561a551c50075d586b513b1186ca2a",
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.15.0+cu132",
+    "cuda": "13.2",
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "git": "d942be528f701d6cb32610072c45fdbb61637c57"
+  },
+  "metrics": {
+    "seconds": 22.798001800314523,
+    "probe_seconds": 0.07606879970990121,
+    "steps": 1320,
+    "peak_bytes": 1179176448,
+    "test_loss": 0.40341814727783204,
+    "test_acc": 0.8632,
+    "residual_fraction": 0.7979876661624257,
+    "primary_error": 6.180088146603048e-08,
+    "reference_gain": 0.09275403039719847,
+    "improved_fraction": 0.9992424242424243,
+    "change_fraction": 0.02729279665822989,
+    "diverged": false
+  },
+  "trace": [
+    {
+      "epoch": 1,
+      "train_loss": 1.515562198914422,
+      "val_loss": 1.1874030151367188,
+      "val_acc": 0.5734,
+      "seconds": 1.4857574000488967
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.024655831835005,
+      "val_loss": 1.160963623046875,
+      "val_acc": 0.6128,
+      "seconds": 3.023623300017789
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.8123207910961575,
+      "val_loss": 0.7533884216308594,
+      "val_acc": 0.735,
+      "seconds": 4.506254599895328
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.6886335780885484,
+      "val_loss": 0.6761471740722657,
+      "val_acc": 0.7654,
+      "seconds": 6.05609879991971
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.6009454239845275,
+      "val_loss": 0.6557995849609375,
+      "val_acc": 0.7756,
+      "seconds": 7.671976499957964
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.542806599855423,
+      "val_loss": 0.5510296020507812,
+      "val_acc": 0.8158,
+      "seconds": 9.214178800117224
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.4912012460814582,
+      "val_loss": 0.5241216857910156,
+      "val_acc": 0.8164,
+      "seconds": 10.750931700109504
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.451075962278578,
+      "val_loss": 0.48434046325683594,
+      "val_acc": 0.8378,
+      "seconds": 12.307306500151753
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.41495881951120167,
+      "val_loss": 0.5262760681152344,
+      "val_acc": 0.8166,
+      "seconds": 13.842008100124076
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.38110943253305224,
+      "val_loss": 0.4640401245117188,
+      "val_acc": 0.8372,
+      "seconds": 15.34939460013993
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.3525320740593804,
+      "val_loss": 0.4445872802734375,
+      "val_acc": 0.8456,
+      "seconds": 16.84174360020552
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.33095447412596807,
+      "val_loss": 0.42617929077148436,
+      "val_acc": 0.852,
+      "seconds": 18.332111600320786
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.31295106263160705,
+      "val_loss": 0.386988232421875,
+      "val_acc": 0.867,
+      "seconds": 19.819659700384364
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.299198194805781,
+      "val_loss": 0.3797290679931641,
+      "val_acc": 0.8692,
+      "seconds": 21.30901850038208
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.29593654015858967,
+      "val_loss": 0.37382664184570313,
+      "val_acc": 0.8734,
+      "seconds": 22.797968100290745
+    }
+  ],
+  "probes": [
+    {
+      "epoch": 1,
+      "base": 2.3053832054138184,
+      "guided": 2.305584192276001
+    },
+    {
+      "epoch": 2,
+      "base": 1.2140789031982422,
+      "guided": 1.2141153812408447
+    },
+    {
+      "epoch": 3,
+      "base": 1.0397334098815918,
+      "guided": 1.0187246799468994
+    },
+    {
+      "epoch": 4,
+      "base": 0.7259761095046997,
+      "guided": 0.7236656546592712
+    },
+    {
+      "epoch": 5,
+      "base": 0.6520082950592041,
+      "guided": 0.6511701941490173
+    },
+    {
+      "epoch": 6,
+      "base": 0.6506578922271729,
+      "guided": 0.6493408679962158
+    },
+    {
+      "epoch": 7,
+      "base": 0.5295881032943726,
+      "guided": 0.5283007621765137
+    },
+    {
+      "epoch": 8,
+      "base": 0.533760666847229,
+      "guided": 0.5327385663986206
+    },
+    {
+      "epoch": 9,
+      "base": 0.4973921775817871,
+      "guided": 0.4967289865016937
+    },
+    {
+      "epoch": 10,
+      "base": 0.4901490807533264,
+      "guided": 0.4899374842643738
+    },
+    {
+      "epoch": 11,
+      "base": 0.4147786498069763,
+      "guided": 0.41455698013305664
+    },
+    {
+      "epoch": 12,
+      "base": 0.4555739462375641,
+      "guided": 0.4554891586303711
+    },
+    {
+      "epoch": 13,
+      "base": 0.5706411004066467,
+      "guided": 0.5706511735916138
+    },
+    {
+      "epoch": 14,
+      "base": 0.42826512455940247,
+      "guided": 0.4282410144805908
+    },
+    {
+      "epoch": 15,
+      "base": 0.3341463804244995,
+      "guided": 0.33415132761001587
+    }
+  ]
+}

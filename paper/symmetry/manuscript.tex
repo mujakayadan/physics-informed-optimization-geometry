@@ -1,0 +1,197 @@
+% !TEX program = pdflatex
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor}
+\usepackage[margin=0.98in,headheight=14pt]{geometry}
+\usepackage{tikz}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{16344D}
+\definecolor{sea}{HTML}{007C78}
+\definecolor{rust}{HTML}{AC4924}
+
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\begin{document}
+{\Huge\bfseries\color{ink} Symmetry-aware exploration\\[4pt] in adaptive optimization\par}
+{\large Gauge projection and magnetic steering on local loss levels\par}
+{\large Muja Kayadan\par}
+\section*{Abstract}
+What remains of an adaptive update after removing a known functional symmetry and its component along the loss gradient? We derive and machine-check an orthogonal splitting and a rotation that preserves the projected update's norm and first-order loss change. An experiment on 100 ReLU networks distinguishes an exact function symmetry from a tangent to a scalar level set. At step size 0.01 the isolated residual raised loss on 77 starts despite a near-zero directional derivative. In five paired CIFAR-10 trials, the combined intervention changed test accuracy by $+0.074$ percentage points relative to AdamW (95\% interval $[-0.136,0.284]$). We observe changes in individual predictions without a reliable gain in generalization.
+\section{Three kinds of motion}
+For one hidden channel with incoming affine coefficients $a$ (including bias) and outgoing weights $b$, the positive rescaling $(a,b)\mapsto(e^t a,e^{-t} b)$ preserves the output of a ReLU path. Its tangent at zero is $s=(a,-b)$. This action gives an exact check that an estimated center in weight space cannot supply. Requiring a channel to have a single compensated consumer excludes arbitrary skip connections.
+
+Let $g$ be a minibatch gradient and $v$ the complete proposed AdamW displacement, including decoupled decay. Define $P$ as orthogonal projection onto the selected symmetry tangents, $H=I-P$ and $h=Hg$. For a nonzero $h$ write
+\[
+\boxed{v=\underbrace{Pv}_{\text{symmetry}}+
+\underbrace{\frac{\ip h v}{\norm h^2}h}_{\text{normal } n}+
+\underbrace{(Hv-n)}_{\text{residual }r}.}
+\]
+For $h=0$ set $n=0$. Zero axes contribute nothing. The normal points downhill exactly when $\ip g n<0$. Adam's memory can yield an uphill component. The residual has zero first derivative of the batch loss wherever that derivative exists. It may still change predictions, as individual samples' contributions can cancel. It can also contain symmetries we have not identified.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\fill[sea!6] (-1.75,-.28)--(2.45,-.28)--(4.35,1.32)--(.15,1.32)--cycle;
+\draw[gray!60,dashed] (0,0)--(0,2.6);
+\draw[->,line width=1.1pt,ink] (0,0)--(3.12,2.43) node[above] {$v$};
+\draw[->,line width=1.2pt,sea] (0,0)--(2.05,0) node[midway,below] {$n$};
+\draw[->,line width=1.2pt,sea] (2.05,0)--(3.12,.90) node[midway,below right] {$r$};
+\draw[->,line width=1.1pt,rust] (3.12,.9)--(3.12,2.43) node[midway,right] {$Pv$};
+\draw[->,dashed,thick,ink] (0,0)--(3.12,.90) node[pos=.62,above left] {$Hv$};
+\node[anchor=west,align=left,text width=4.8cm] at (4.7,1.15) {The projection $Hv$ lies in the illustrated plane perpendicular to the gauge axis. The rotation acts on $r$ in the higher-dimensional complement of both $n$ and the gauge.};
+\end{tikzpicture}
+\end{center}
+\textbf{Scope.} We apply this construction independently in disjoint channel blocks. This makes the residual orthogonal to each block gradient, a stronger restriction than one global scalar condition. Elsewhere the step is AdamW. The experiment tests one interface per network and makes no claim to identify every function-preserving motion.
+\clearpage
+\input{related}
+\section{Magnetic steering on a level set}
+Take $K$ to be a fixed, adjacent-coordinate skew map with blocks $(x,y)\mapsto(-y,x)$ and a zero final coordinate in odd dimension. From $Kr$ project out the gauge axes, $h$ and $r$ to obtain $z$. If both $r,z$ are usable, let $w=\norm r z/\norm z$ and set
+\[
+v_{\phi}=n+\cos(\phi)r+\sin(\phi)w .
+\]
+In the orthonormal frame defined by $r,w$ this is the two-dimensional Cayley rotation with coefficient $\tan(\phi/2)$ acting on $r$. The plane depends on the proposal. This update discards $Pv$. Retaining it defines a separate rotation control. When the plane degenerates we use the unrotated residual.
+
+\textbf{Connection to the orbital question.} A radius drawn from an exponential average defines a sphere. Motion along that sphere can change loss at first order. Here the regular level sets of the differentiable loss supply a local foliation, and the gauge orbit lies inside a level set. The residual lies in the tangent of that level set, perpendicular to the selected orbit. At a critical point this geometric interpretation can fail even when the algebra remains valid.
+\clearpage
+\section{What the decomposition guarantees}
+\textbf{Proposition.} Let $S$ be a finite family of pairwise orthogonal vectors in a real inner-product space. For each nonzero $s\in S$ sum the line projections $s\ip{s}{v}/\norm{s}^2$ to obtain $Pv$. Suppose $w$ is perpendicular to $S$, $h$ and $r$, with $\norm w=\norm r$. Then
+\begin{align}
+ \norm v^2&=\norm{Pv}^2+\norm n^2+\norm r^2,\\
+ \ip{g}{v_\phi}&=\ip{g}{v}-\ip{g}{Pv},\\
+ \norm{v_\phi}^2&=\norm v^2-\norm{Pv}^2.
+\end{align}
+The slope correction in (2) is essential whenever numerical gradients or extra loss terms fail to respect the symmetry. In particular, if $\ip{g}{s}=0$ for every selected axis, then $\ip{g}{v_\phi}=\ip{g}{v}$. For an arbitrary gradient the error is bounded by $\norm{Pg}\norm{Pv}$.
+
+\textit{Proof.} In each block $Hv$ is perpendicular to the gauge span. The projection $n$ lies along $Hg$, so $r$ is perpendicular both to $Hg$ and to the span containing $Pg$. This proves orthogonality and $\ip g r=0$. The same argument gives $\ip g w=0$. Thus the rotated residual contributes no slope, and $\ip g n=\ip g {v-Pv}$. Orthogonality of $r,w$ and the trigonometric identity yield (3). The bound follows from Cauchy--Schwarz. \hfill$\square$
+
+\textbf{Why exact symmetry suffices.} For a differentiable orbit $x(t)$ through the current parameters along which the loss is constant, differentiation gives $0=DL(x(0))[x'(0)]=\ip{g}{s}$. This argument needs a derivative at the point of evaluation. At ReLU kinks the implementation follows the automatic differentiation convention.
+
+\textbf{What a zero batch slope hides.} Let $g_i$ be the example gradients and $g=\sum_i g_i$. Then $\sum_i\ip{g_i}{r}=0$. If any term is nonzero, one is positive and one negative. A batch mean gives the same projection as its sum. These statements hold for any common set of evaluated examples, including coupled batch operations if each gradient is taken with respect to the full batch computation.
+
+\textbf{Counterexample to parameterization invariance.} Euclidean projection and reciprocal rescaling need not commute. We tested the same 100 networks described on the next page in two equivalent parameterizations. The second uses twelve incoming scale factors equally spaced from 0.4 to 2 and reciprocal outgoing factors. We recomputed gradients independently and took one step of size 0.01 at zero weight decay. The median RMS difference between the two resulting logit arrays was 0.01420 for Adam, 0.01427 after projection, and 0.01434 after projection with rotation. Every combined pair had a gap above 0.0087. The two initial functions agreed to roundoff. Thus removing instantaneous gauge motion leaves a measurable dependence on the chosen coordinates.
+
+\textbf{Formal scope.} The Lean module \texttt{CosmicLossGeometry.Symmetry} treats a real inner-product space and a finite orthogonal family. Its \texttt{Frame} results establish reconstruction, orthogonality, the energy identity, horizontal steering and the signed slope correction. The formalization includes zero axes, a zero projected gradient, and the unit-circle identity for Cayley coefficients. Two sample-level results formalize cancellation and the existence of both signs. We checked 23 public theorems in the new module. The full library contains 110 public theorems. The projection formula does not cover arbitrary overlapping gauge generators. The numerical kernel, activation derivatives of specific architectures, finite-step losses and generalization fall outside the proof.
+\clearpage
+\section{Distinguishing symmetry from cancellation}
+\textbf{Network probe.} We differentiated class probabilities and individual cross-entropies in evaluation mode at ten initializations per architecture (9100--9109), on the first 32 training examples in each dataset. All probes use CPU float64. Directions come from a first AdamW proposal with unit learning rate and the training decay coefficient. We normalize each direction to unit length before computing a Jacobian--vector product. The steering increment is $v_{0.1}-Hv$. Its effect isolates rotation from gauge removal.
+
+\begin{center}
+\small
+\begin{tabular}{llrrr}\toprule
+Network & Direction & RMS probability & RMS loss & Absolute mean slope\\\midrule
+Fashion & Gauge component & $1.85\,10^{-19}$ & $1.66\,10^{-18}$ & $2.91\,10^{-19}$\\
+ & Residual & 0.00182 & 0.01731 & $9.76\,10^{-19}$\\
+ & Steering increment & 0.00162 & 0.01416 & $7.86\,10^{-19}$\\\midrule
+CIFAR & Gauge component & $2.47\,10^{-19}$ & $2.68\,10^{-18}$ & $3.85\,10^{-19}$\\
+ & Residual & 0.00588 & 0.05517 & $6.51\,10^{-18}$\\
+ & Steering increment & 0.00133 & 0.01205 & $3.39\,10^{-18}$\\\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 1.} Medians across initializations. RMS values are root mean squares of directional derivatives across all example-class pairs or all examples, respectively. The final column uses the absolute derivative of the mean example loss.}
+
+For every residual probe at least 12 examples had positive slopes and at least 11 had negative slopes (threshold $10^{-12}$). The absolute batch slope never exceeded $2.04\,10^{-17}$. The steering increment also produced both signs on every start. This follow-up measures local functional motion at initialization. It gives no estimate of useful coverage of the loss landscape during training.
+
+\textbf{Finite displacement.} On 100 randomly initialized $8$--$12$--$3$ ReLU networks with 128 Gaussian inputs and uniform random labels each, we decomposed a first Adam proposal with no decay. Exact reciprocal scaling changed logits by at most $8.89\,10^{-16}$. Straight-line motion along a tangent gives a different result. At step 0.01 the median residual logit RMS change was 0.0152, even though the median absolute slope was only $8.33\,10^{-17}$.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.028cm,font=\small\sffamily]
+\foreach \x/\lab/\num/\capN in {0/0.001/75/91,4/0.01/77/67,8/0.1/96/79}{
+\fill[sea] (\x,0) rectangle ++(1.12,\num);
+\fill[ink] (\x+1.24,0) rectangle ++(1.12,\capN);
+\node[above] at (\x+.56,\num){\num};
+\node[above] at (\x+1.80,\capN){\capN};
+\node[below] at (\x+1.18,0){Step \lab};}
+\draw[gray] (-.3,0)--(10.66,0);
+\node[text=sea] at (2.1,122){Unscaled};
+\node[text=ink] at (7.6,122){With scalar lapse};
+\end{tikzpicture}
+\end{center}
+{\small\textbf{Figure 1.} Starts with increased loss out of 100 after a residual-only step. Applying the foliation-inspired lapse $(1+\norm r^2)^{-1/2}$ to the step does not reliably prevent an increase. This diagnostic uses the residual norm in the lapse. It is separate from the training runs.}
+\clearpage
+\section{Paired training experiments}
+\textbf{Interfaces.} In the CIFAR-10 ResNet-9 we scale the first batch normalization's affine gain and bias, then compensate the corresponding input slice of the second convolution. The intervening ReLU is positively homogeneous. The normalization statistics upstream of the affine map stay unchanged under this operation. In the four-convolution Fashion-MNIST network, the hidden classifier activation is changed from GELU to ReLU for every arm. We compensate the final classifier weights. The convolutional GELUs are untouched. These changes require fresh baselines.
+
+\begin{center}
+\begin{tabular}{lll}\toprule
+Arm & Update on the interface & Outside it\\\midrule
+AdamW & $v$ & AdamW\\
+OrbitalAdamW & EMA angular feedback & EMA angular feedback\\
+Projection & $Hv$ & AdamW\\
+Rotation & $Pv+v_\phi$ & AdamW\\
+Combined & $v_\phi$ & AdamW\\\bottomrule
+\end{tabular}
+\end{center}
+{\small\textbf{Table 2.} The four AdamW-based arms form a two-factor comparison of gauge removal and rotation. The orbital baseline corrects proposals network-wide and has a different cost profile.}
+
+\textbf{Settings.} All arms train with batches of 512, FP32 weights, BF16 autocast, cross-entropy and cosine learning rates. CIFAR-10 uses 15 epochs, rate 0.002, decay 0.01, random crops and flips. Fashion uses six epochs, rate 0.0015 and decay 0.0001. We carry forward the orbital study's rates without tuning on the new seeds. The orbital controller uses post-scaling normalized directions, EMA retention 0.95, budget retention 0.99, gain ceiling two and cosine strength from 0.25 to zero. Steering angles follow a separate per-update cosine schedule from 0.1 radians to zero. We use no scalar lapse in training.
+
+\textbf{Pairing.} A fixed permutation with seed 9103 reserves 10\% of each training partition for validation. Training seeds 8100--8104 determine initialization and data order. All arms share the split, seed and augmentation streams. The five-arm order shifts cyclically by one position per seed. We use the final epoch for the test outcome. Clocks include training, validation and on-device diagnostics through synchronization. They exclude model construction, data loading to GPU and final test evaluation. All runs use a single RTX 5070, PyTorch 2.15.0+cu132, cuDNN benchmarking and TF32. Kernel choice and first-use allocation can affect timings.
+
+\textbf{Inference.} Differences are combined minus comparator within seed. We report unadjusted 95\% paired Student intervals and provide exact two-sided sign-flip tests in the data. With five pairs the smallest attainable two-sided sign-flip probability is 0.0625. Contrasts are exploratory and do not support equivalence or a ranking of optimizers. The held-out examples come from established benchmarks, so new seeds isolate initialization and sampling variation for a fixed dataset.
+\clearpage
+\section{Results on held-out images}
+\begin{center}
+\begin{tabular}{llrrrr}\toprule
+Task & Arm & Accuracy (\%) & SD (pp) & Test loss & Seconds\\\midrule
+CIFAR-10 & AdamW & 86.142 & 0.233 & 0.4096 & 17.70\\
+ & OrbitalAdamW & 86.080 & 0.253 & 0.4079 & 28.19\\
+ & Projection & 86.038 & 0.205 & 0.4069 & 17.87\\
+ & Rotation & 86.016 & 0.216 & 0.4077 & 18.22\\
+ & Combined & 86.216 & 0.306 & 0.4064 & 18.23\\
+\midrule
+Fashion & AdamW & 79.956 & 0.527 & 0.5412 & 2.89\\
+ & OrbitalAdamW & 79.994 & 0.729 & 0.5427 & 6.75\\
+ & Projection & 79.978 & 0.575 & 0.5404 & 2.89\\
+ & Rotation & 79.968 & 0.757 & 0.5406 & 3.31\\
+ & Combined & 79.974 & 0.719 & 0.5413 & 3.28\\
+\bottomrule\end{tabular}
+\end{center}
+{\small\textbf{Table 3.} Five seeds per cell. Accuracy is mean test percentage, SD is sample standard deviation in percentage points (pp). Times are means in seconds for training and validation. All 50 runs completed.}
+\begin{center}
+\begin{tikzpicture}[font=\small\sffamily,x=5.47cm,y=.53cm]
+\draw[gray,dashed] (0,-.55)--(0,8.7);
+\node[below] at (-0.75,-.65){-0.75};
+\node[below] at (-0.375,-.65){-0.38};
+\node[below] at (0,-.65){0.00};
+\node[below] at (0.375,-.65){0.38};
+\node[below] at (0.75,-.65){0.75};
+\node[anchor=east] at (-0.75,8){CIFAR-10 / AdamW};
+\draw[thick,sea] (-0.1365,8)--(0.2845,8);\fill[sea] (0.0740,8) circle (2.2pt);
+\node[anchor=east] at (-0.75,7){OrbitalAdamW};
+\draw[thick,sea] (-0.1392,7)--(0.4112,7);\fill[sea] (0.1360,7) circle (2.2pt);
+\node[anchor=east] at (-0.75,6){Projection};
+\draw[thick,sea] (-0.0593,6)--(0.4153,6);\fill[sea] (0.1780,6) circle (2.2pt);
+\node[anchor=east] at (-0.75,5){Rotation};
+\draw[thick,sea] (-0.2829,5)--(0.6829,5);\fill[sea] (0.2000,5) circle (2.2pt);
+\node[anchor=east] at (-0.75,3){Fashion / AdamW};
+\draw[thick,rust] (-0.3592,3)--(0.3952,3);\fill[rust] (0.0180,3) circle (2.2pt);
+\node[anchor=east] at (-0.75,2){OrbitalAdamW};
+\draw[thick,rust] (-0.1963,2)--(0.1563,2);\fill[rust] (-0.0200,2) circle (2.2pt);
+\node[anchor=east] at (-0.75,1){Projection};
+\draw[thick,rust] (-0.3331,1)--(0.3251,1);\fill[rust] (-0.0040,1) circle (2.2pt);
+\node[anchor=east] at (-0.75,0){Rotation};
+\draw[thick,rust] (-0.4353,0)--(0.4473,0);\fill[rust] (0.0060,0) circle (2.2pt);
+\end{tikzpicture}
+\end{center}
+{\small\textbf{Figure 2.} Combined minus each comparator in test accuracy (percentage points). Dots mark paired means and lines are nominal 95\% intervals. Positive values favor the combined method.}
+
+\textbf{Where the update goes.} On the combined trajectories, the mean fractions of squared interface displacement in the gauge, normal and residual components were 0.29\%, 20.27\% and 79.44\% on CIFAR-10. On Fashion the corresponding fractions were 2.24\%, 24.75\% and 73.01\%. Each run sums squared norms before taking ratios. These fractions describe the AdamW proposal at the selected interface, before correction. They do not measure the fraction of the entire network that can move without changing predictions.
+
+\textbf{Numerical check.} Across the ten combined runs, the absolute accumulated change in first-order work, $\left|\sum_t\ip{g_t}{v_{\phi,t}-v_t}\right|/(\sqrt{\sum_t\norm{g_t}^2}\sqrt{\sum_t\norm{v_t}^2})$, was below $3\,10^{-7}$ on the interface. This signed accumulation allows cancellation across steps. It cannot bound the worst individual step.
+\clearpage
+\section{Interpretation and limitations}
+\textbf{Training outcomes.} On CIFAR-10 the combined arm exceeded AdamW on four of five seeds. The changes were $+0.02,-0.16,+0.31,+0.09,+0.11$ percentage points, with mean $+0.074$ (exact sign-flip $p=0.438$). Relative to OrbitalAdamW the mean was $+0.136$ points $[-0.139,0.411]$. The difference from projection alone was $+0.178$ points $[-0.059,0.415]$. All intervals include zero. On Fashion, the changes against AdamW and OrbitalAdamW were $+0.018$ and $-0.020$ points. We find no reliable accuracy advantage from adding the rotation.
+
+On CIFAR-10, the combined method cost an extra 0.53 seconds on average relative to AdamW $[-0.50,1.55]$. It finished 9.97 seconds earlier than OrbitalAdamW on average $[9.16,10.77]$. The combined arm is a way to study a particular interface at modest cost. AdamW remains the practical baseline.
+
+\textbf{A useful decomposition has limits.} The symmetry component is invisible to predictions to first order under the stated gauge. It can still change the metric in which the next adaptive step is computed. A local projection does not make AdamW invariant to arbitrary weight rescaling. The deterministic ordering of coordinates also affects the chosen skew map. At a level crossing or high curvature, straight steps leave the level set. The measured residual is neither a certificate of flatness nor a direct measure of generalization.
+
+\textbf{Computational scope.} The intervention gathers one small interface into rows and uses vector reductions, with work and storage linear in the interface size. It applies the difference between the AdamW parameters before and after a step and leaves the moment buffers unchanged. The model is evaluated once per minibatch for training. A full-network implementation with overlapping gauges would require a coupled projection or a selection of disjoint blocks. The reported timing comparison with OrbitalAdamW therefore measures the tested implementations, with unequal coverage.
+
+\textbf{A falsifiable next test.} Compare steering directions at fixed normal component and residual norm on fresh data, at matched elapsed time. Measure individual prediction changes over training and ask whether a direction chosen on one minibatch improves a disjoint minibatch beyond a random tangent direction. An increase in prediction motion alone would be insufficient.
+
+\section*{Reproducibility}
+The accompanying repository contains \texttt{src/symmetry.py}, the Lean module and numerical tests. Under \texttt{experiments/optimizers/symmetry}, \texttt{probe.py} generates the finite-step experiment and \texttt{prediction.py} computes the directional derivatives. The serial runner \texttt{benchmark.py} saves per-seed JSON with source fingerprints, hardware, step counts and validation histories. The aggregation script \texttt{analyze.py} checks the complete grid and exports summaries and paired changes. The orbital study in the same repository supplies the training utilities and comparison implementation.
+
+The image data are \href{https://www.cs.toronto.edu/~kriz/cifar.html}{CIFAR-10} and \href{https://arxiv.org/abs/1708.07747}{Fashion-MNIST}. The datasets are distributed separately.
+
+\end{document}

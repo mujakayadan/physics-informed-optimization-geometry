@@ -1,0 +1,315 @@
+{
+  "config": {
+    "phase": "tuned",
+    "task": "saddle_ravine_10d",
+    "arm": "SGD+Momentum",
+    "seed": 21,
+    "steps": 2000,
+    "options": {},
+    "mult": 1.5,
+    "split": false,
+    "code": {
+      "experiments\\optimizers\\orbital\\synthetic.py": "f0fa6d374c962cf4795792ed03f25dbeed3e56025011757ce49eaad72cff2a34",
+      "experiments\\optimizers\\orbital\\landscapes.py": "0bb18b71c75301cc932e4730c81aec652d81ab8f3fdd93f393f2491e5f53ed0e",
+      "src\\orbital.py": "6357085b8d869f334faa98a0bbddb2606ccb2ea4025e92e7bd20cf57ee2333ea",
+      "src\\optimizers.py": "b5f194fecb0adf4798435206f28320f3ddc41964a30a78125950500b3e567dcc"
+    }
+  },
+  "hash": "953d22353ad617cb89e86550af70a2d909cf18421817ac707456f2c58e42af50",
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.15.0+cu132",
+    "cuda": "13.2",
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "git": "44e8d57384b7405f3e0de9b8fa8a143f119cc190"
+  },
+  "metrics": {
+    "final_loss": 0.0,
+    "diverged": false,
+    "reached_target": true,
+    "steps_to_target": 205,
+    "time_to_target": 0.08616730000358075,
+    "saddle_escape_step": 103,
+    "wall_ms": 840.4667995637283,
+    "grad_evals": 2000,
+    "tail_median": 0.0,
+    "tail_max": 0.0,
+    "retained_target": 1.0,
+    "tail_fraction": 1.0
+  },
+  "trace": [
+    {
+      "step": 1,
+      "loss": 2.500093118480935
+    },
+    {
+      "step": 2,
+      "loss": 2.5000525544482777
+    },
+    {
+      "step": 3,
+      "loss": 2.500007527875535
+    },
+    {
+      "step": 4,
+      "loss": 2.499991167282787
+    },
+    {
+      "step": 33,
+      "loss": 2.499812813634305
+    },
+    {
+      "step": 66,
+      "loss": 2.4912657579043413
+    },
+    {
+      "step": 99,
+      "loss": 2.1501988630659516
+    },
+    {
+      "step": 132,
+      "loss": 0.13076537123456922
+    },
+    {
+      "step": 165,
+      "loss": 0.0061048339820431756
+    },
+    {
+      "step": 198,
+      "loss": 0.00019525005596434725
+    },
+    {
+      "step": 231,
+      "loss": 4.16832991305793e-06
+    },
+    {
+      "step": 264,
+      "loss": 5.7184464145919306e-08
+    },
+    {
+      "step": 297,
+      "loss": 9.659722202144733e-10
+    },
+    {
+      "step": 330,
+      "loss": 6.961609498333526e-11
+    },
+    {
+      "step": 363,
+      "loss": 4.342070512472112e-12
+    },
+    {
+      "step": 396,
+      "loss": 1.7475530165815843e-13
+    },
+    {
+      "step": 429,
+      "loss": 4.763040414639127e-15
+    },
+    {
+      "step": 462,
+      "loss": 8.559121849506781e-17
+    },
+    {
+      "step": 495,
+      "loss": 1.045089041890725e-18
+    },
+    {
+      "step": 528,
+      "loss": 3.3760697932817586e-20
+    },
+    {
+      "step": 561,
+      "loss": 2.623749184079634e-21
+    },
+    {
+      "step": 594,
+      "loss": 1.3635060768689892e-22
+    },
+    {
+      "step": 627,
+      "loss": 4.687074347067932e-24
+    },
+    {
+      "step": 660,
+      "loss": 1.089831555123524e-25
+    },
+    {
+      "step": 693,
+      "loss": 1.646389687051184e-27
+    },
+    {
+      "step": 726,
+      "loss": 2.543151972964457e-29
+    },
+    {
+      "step": 759,
+      "loss": 1.1648024303654002e-30
+    },
+    {
+      "step": 792,
+      "loss": 0.0
+    },
+    {
+      "step": 825,
+      "loss": 0.0
+    },
+    {
+      "step": 858,
+      "loss": 0.0
+    },
+    {
+      "step": 891,
+      "loss": 0.0
+    },
+    {
+      "step": 924,
+      "loss": 0.0
+    },
+    {
+      "step": 957,
+      "loss": 0.0
+    },
+    {
+      "step": 990,
+      "loss": 0.0
+    },
+    {
+      "step": 1023,
+      "loss": 0.0
+    },
+    {
+      "step": 1056,
+      "loss": 0.0
+    },
+    {
+      "step": 1089,
+      "loss": 0.0
+    },
+    {
+      "step": 1122,
+      "loss": 0.0
+    },
+    {
+      "step": 1155,
+      "loss": 0.0
+    },
+    {
+      "step": 1188,
+      "loss": 0.0
+    },
+    {
+      "step": 1221,
+      "loss": 0.0
+    },
+    {
+      "step": 1254,
+      "loss": 0.0
+    },
+    {
+      "step": 1287,
+      "loss": 0.0
+    },
+    {
+      "step": 1320,
+      "loss": 0.0
+    },
+    {
+      "step": 1353,
+      "loss": 0.0
+    },
+    {
+      "step": 1386,
+      "loss": 0.0
+    },
+    {
+      "step": 1419,
+      "loss": 0.0
+    },
+    {
+      "step": 1452,
+      "loss": 0.0
+    },
+    {
+      "step": 1485,
+      "loss": 0.0
+    },
+    {
+      "step": 1518,
+      "loss": 0.0
+    },
+    {
+      "step": 1551,
+      "loss": 0.0
+    },
+    {
+      "step": 1584,
+      "loss": 0.0
+    },
+    {
+      "step": 1617,
+      "loss": 0.0
+    },
+    {
+      "step": 1650,
+      "loss": 0.0
+    },
+    {
+      "step": 1683,
+      "loss": 0.0
+    },
+    {
+      "step": 1716,
+      "loss": 0.0
+    },
+    {
+      "step": 1749,
+      "loss": 0.0
+    },
+    {
+      "step": 1782,
+      "loss": 0.0
+    },
+    {
+      "step": 1815,
+      "loss": 0.0
+    },
+    {
+      "step": 1848,
+      "loss": 0.0
+    },
+    {
+      "step": 1881,
+      "loss": 0.0
+    },
+    {
+      "step": 1914,
+      "loss": 0.0
+    },
+    {
+      "step": 1947,
+      "loss": 0.0
+    },
+    {
+      "step": 1980,
+      "loss": 0.0
+    },
+    {
+      "step": 2000,
+      "loss": 0.0
+    }
+  ],
+  "end": [
+    -1.0,
+    0.5,
+    1.0,
+    0.5,
+    -1.0,
+    0.5,
+    -1.0,
+    0.5,
+    1.0,
+    0.5
+  ]
+}

@@ -1,0 +1,18 @@
+\documentclass[tikz,border=8pt,10pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\definecolor{ink}{HTML}{16344D}
+\definecolor{sea}{HTML}{007C78}
+\definecolor{rust}{HTML}{AC4924}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\small]
+\fill[sea!6] (-1.75,-.28)--(2.45,-.28)--(4.35,1.32)--(.15,1.32)--cycle;
+\draw[gray!60,dashed] (0,0)--(0,2.6);
+\draw[->,line width=1.1pt,ink] (0,0)--(3.12,2.43) node[above] {$v$};
+\draw[->,line width=1.2pt,sea] (0,0)--(2.05,0) node[midway,below] {$n$};
+\draw[->,line width=1.2pt,sea] (2.05,0)--(3.12,.90) node[midway,below right] {$r$};
+\draw[->,line width=1.1pt,rust] (3.12,.9)--(3.12,2.43) node[midway,right] {$Pv$};
+\draw[->,dashed,thick,ink] (0,0)--(3.12,.90) node[pos=.62,above left] {$Hv$};
+\node[anchor=west,align=left,text width=4.8cm] at (4.7,1.15) {The projection $Hv$ lies in the illustrated plane perpendicular to the gauge axis. The rotation acts on $r$ in the higher-dimensional complement of both $n$ and the gauge.};
+\end{tikzpicture}
+\end{document}

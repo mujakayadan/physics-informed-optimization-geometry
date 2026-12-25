@@ -1,0 +1,56 @@
+{
+  "config": {
+    "phase": "diagnostics",
+    "task": "condition_10000",
+    "arm": "HB-angular",
+    "seed": 34,
+    "steps": 600,
+    "options": {},
+    "mult": 1.0,
+    "split": false,
+    "code": {
+      "experiments\\optimizers\\orbital\\synthetic.py": "f0fa6d374c962cf4795792ed03f25dbeed3e56025011757ce49eaad72cff2a34",
+      "experiments\\optimizers\\orbital\\landscapes.py": "0bb18b71c75301cc932e4730c81aec652d81ab8f3fdd93f393f2491e5f53ed0e",
+      "src\\orbital.py": "6357085b8d869f334faa98a0bbddb2606ccb2ea4025e92e7bd20cf57ee2333ea",
+      "src\\optimizers.py": "b5f194fecb0adf4798435206f28320f3ddc41964a30a78125950500b3e567dcc"
+    }
+  },
+  "hash": "7a5d91dda3ceb63dd018fd6f29390db6236c8babd486a2b9aa3cb386c06cfb8b",
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.15.0+cu132",
+    "cuda": "13.2",
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "git": "44e8d57384b7405f3e0de9b8fa8a143f119cc190"
+  },
+  "metrics": {
+    "final_loss": null,
+    "diverged": true,
+    "reached_target": null,
+    "steps_to_target": null,
+    "time_to_target": null,
+    "saddle_escape_step": null,
+    "wall_ms": 2.2553998278453946,
+    "grad_evals": 4
+  },
+  "trace": [
+    {
+      "step": 1,
+      "loss": 674384.1852720925
+    },
+    {
+      "step": 2,
+      "loss": 16592405.692742098
+    },
+    {
+      "step": 3,
+      "loss": 600069157.4450427
+    },
+    {
+      "step": 4,
+      "loss": 26420891787.589287
+    }
+  ],
+  "end": null
+}

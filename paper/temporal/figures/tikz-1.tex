@@ -1,0 +1,32 @@
+\documentclass[tikz,border=8pt,11pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\definecolor{ink}{HTML}{16344D}
+\definecolor{sea}{HTML}{007C78}
+\definecolor{rust}{HTML}{AC4924}
+\begin{document}
+\begin{tikzpicture}[x=6.3cm,y=0.48cm,font=\small]
+\draw[gray,dashed] (0,0.6)--(0,9.4);
+\foreach \x in {-.6,-.4,-.2,0,.2}{
+\draw[gray!25] (\x,.6)--(\x,9.4);
+\node[below] at (\x,.6) {$\x$};}
+\node[anchor=west] at (-1.09,10){\textbf{CIFAR-10}};
+\node[anchor=west] at (-1.09,5){\textbf{Fashion-MNIST}};
+\node at (.40,10){Mean};
+\node at (.64,10){W/T/L};
+\foreach \y/\name/\m/\l/\u/\w/\c in {
+9/AdamW/0.034/-.174/.242/7-0-3/sea,
+8/Averaging/-0.391/-.597/-.185/1-0-9/rust,
+7/Fixed/0.070/-.145/.285/6-0-4/sea,
+6/Replay/0.020/-.192/.232/5-0-5/sea,
+4/AdamW/-0.144/-.349/.061/3-0-7/sea,
+3/Averaging/-0.384/-.586/-.182/0-1-9/rust,
+2/Fixed/-0.053/-.270/.164/4-0-6/sea,
+1/Replay/-0.195/-.349/-.041/2-1-7/rust}{
+\node[anchor=west] at (-1.09,\y){\name};
+\draw[\c,line width=1.1pt] (\l,\y)--(\u,\y);
+\fill[\c] (\m,\y) circle (2.3pt);
+\node at (.40,\y){$\m$};
+\node at (.64,\y){\w};}
+\end{tikzpicture}
+\end{document}

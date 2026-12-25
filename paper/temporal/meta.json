@@ -1,0 +1,22 @@
+{
+  "slug": "temporal-residual-steering",
+  "title": "When should we steer the residual of an AdamW step?",
+  "subtitle": "Temporal gradient agreement and the timing of residual corrections",
+  "date": "2026-12-24",
+  "tags": [
+    "Optimization",
+    "Gradient agreement",
+    "Generalization",
+    "Lean 4"
+  ],
+  "authors": [
+    "Muja Kayadan"
+  ],
+  "repoUrl": "https://github.com/mujakayadan/physics-informed-optimization-geometry",
+  "bibtexKey": "kayadan2026temporalresidualsteering",
+  "texFile": "manuscript.tex",
+  "pdfFile": "manuscript.pdf",
+  "figureAlt": [
+    "Adaptive steering trails gradient averaging by 0.391 percentage points on CIFAR-10 and 0.384 on Fashion-MNIST, with both paired intervals below zero."
+  ]
+}

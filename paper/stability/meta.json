@@ -1,0 +1,22 @@
+{
+  "slug": "residual-stability",
+  "title": "Do Magnetic Residual Rotations Preserve Their Benefit Across Training Updates?",
+  "subtitle": "Two-horizon selection with a foliation lapse",
+  "date": "2026-12-25",
+  "tags": [
+    "Optimization",
+    "AdamW",
+    "Lean 4",
+    "Generalization"
+  ],
+  "authors": [
+    "Muja Kayadan"
+  ],
+  "repoUrl": "https://github.com/mujakayadan/physics-informed-optimization-geometry",
+  "bibtexKey": "kayadan2026residualstability",
+  "texFile": "main.tex",
+  "pdfFile": "main.pdf",
+  "figureAlt": [
+    "Percentage of decisions with positive validation gains after three, twelve and twenty-four updates, comparing two selection rules and the expected rate for random signs."
+  ]
+}

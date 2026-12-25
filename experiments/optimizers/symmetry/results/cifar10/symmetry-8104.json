@@ -1,0 +1,162 @@
+{
+  "config": {
+    "task": "cifar10",
+    "arm": "symmetry",
+    "seed": 8104,
+    "epochs": 15,
+    "decay": 0.01,
+    "rate": 0.002,
+    "angle": 0.1,
+    "orbital": {
+      "center": "ema",
+      "ema": 0.95,
+      "strength": 0.25,
+      "schedule": "cosine",
+      "rho": 0.99,
+      "max_gain": 2.0,
+      "placement": "post",
+      "units": "normalized"
+    },
+    "batch": 512,
+    "split": 9103,
+    "code": {
+      "experiments\\optimizers\\symmetry\\benchmark.py": "8609b2e5739fc7db891f8ced55e4ffd556a7cf34446d4466c1cf8054c581b189",
+      "src\\symmetry.py": "020a72d8a20f0ec0e4d754694eaefab4751cfb09d9346c3745a98e878ea5e710",
+      "src\\orbital.py": "6357085b8d869f334faa98a0bbddb2606ccb2ea4025e92e7bd20cf57ee2333ea",
+      "experiments\\optimizers\\orbital\\training.py": "8ffa6bdde6901ce7b36c9372949a0bce4b7dabd0f734f95a9d16b1ea53404b08",
+      "experiments\\optimizers\\orbital\\records.py": "ad8635527e95d353d46308b23527dcad9f62bd4ffdf97326fd33d64180404a99",
+      "experiments\\optimizers\\exp1_magnetic.py": "f26492fe58829aec406178a04088dc6039e1b2d10448409b8df8571a3f361f0c",
+      "experiments\\optimizers\\exp2_symplectic_flaso.py": "4527347e7a9e65fee8cb6f8a5f5a7218ec60103b67a6b755dd30bc3e639ecbe8"
+    }
+  },
+  "hash": "39236eb03b4a0ec5d5c1e6f4eea3b5668ad2bea8b0c4e4f71b82199143f9d09f",
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.15.0+cu132",
+    "cuda": "13.2",
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "git": "ceefc238c23a4abb4c028fbb3e4b09b4b842affe"
+  },
+  "metrics": {
+    "seconds": 18.113040899974294,
+    "steps": 1320,
+    "peak_bytes": 1176174592,
+    "test_loss": 0.4051478744506836,
+    "test_acc": 0.8588,
+    "gauge_fraction": 0.0029750872555523995,
+    "normal_fraction": 0.209186647359341,
+    "residual_fraction": 0.7878379701642095,
+    "rotation_energy": 0.0057439442965637475,
+    "slope_change": 3.950164736668032e-08,
+    "base_slope": -0.34737023420480884,
+    "diverged": false
+  },
+  "trace": [
+    {
+      "epoch": 1,
+      "train_loss": 1.5513678645239937,
+      "val_loss": 1.1938813842773437,
+      "val_acc": 0.5788,
+      "seconds": 1.2207397999009117
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.0622952186372545,
+      "val_loss": 0.9793763916015625,
+      "val_acc": 0.6578,
+      "seconds": 2.4167697000084445
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.8462465293036567,
+      "val_loss": 0.8475006286621094,
+      "val_acc": 0.7028,
+      "seconds": 3.6240318999625742
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.7143041432168749,
+      "val_loss": 0.749526611328125,
+      "val_acc": 0.7426,
+      "seconds": 4.837402299977839
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.625284301630656,
+      "val_loss": 0.7005002197265625,
+      "val_acc": 0.7554,
+      "seconds": 6.035052899969742
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.5572818086412218,
+      "val_loss": 0.6328101928710937,
+      "val_acc": 0.7822,
+      "seconds": 7.255028499988839
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.505501724825965,
+      "val_loss": 0.7201552612304688,
+      "val_acc": 0.7648,
+      "seconds": 8.455938300001435
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.46524039363331265,
+      "val_loss": 0.5557435394287109,
+      "val_acc": 0.8086,
+      "seconds": 9.66305299999658
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.4235585251967112,
+      "val_loss": 0.46266094665527346,
+      "val_acc": 0.8398,
+      "seconds": 10.875389399938285
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.3931936345895131,
+      "val_loss": 0.49167549743652345,
+      "val_acc": 0.831,
+      "seconds": 12.074667499982752
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.36412523119184703,
+      "val_loss": 0.4390575775146484,
+      "val_acc": 0.8506,
+      "seconds": 13.295833799988031
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.3435057108826107,
+      "val_loss": 0.4155498748779297,
+      "val_acc": 0.858,
+      "seconds": 14.493971499963664
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.3212291573630439,
+      "val_loss": 0.3968897125244141,
+      "val_acc": 0.8634,
+      "seconds": 15.704619099968113
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.3079717597060733,
+      "val_loss": 0.39315706481933593,
+      "val_acc": 0.8632,
+      "seconds": 16.9145325999707
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.29994701074229346,
+      "val_loss": 0.3858558135986328,
+      "val_acc": 0.8686,
+      "seconds": 18.113015099894255
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "slug": "orbital-optimization-geometry",
+  "title": "When Angular Momentum Helps and Hurts Optimization",
+  "subtitle": "A Geometric and Empirical Investigation",
+  "date": "2026-12-23",
+  "tags": [
+    "Optimization",
+    "Angular momentum",
+    "AdamW",
+    "Lean 4"
+  ],
+  "authors": [
+    "Muja Kayadan"
+  ],
+  "repoUrl": "https://github.com/mujakayadan/physics-informed-optimization-geometry",
+  "bibtexKey": "kayadan2026orbitaloptimizationgeometry",
+  "texFile": "manuscript.tex",
+  "pdfFile": "manuscript.pdf"
+}
