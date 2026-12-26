@@ -1,0 +1,23 @@
+\documentclass[tikz,border=8pt,10pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\definecolor{ink}{HTML}{16344D}
+\definecolor{sea}{HTML}{007C78}
+\definecolor{rust}{HTML}{AC4924}
+\begin{document}
+\begin{tikzpicture}[x=2.7cm,y=.39cm,font=\small\sffamily]
+\foreach \x/\n in {0/16,1/64,2/256,3/1024}
+{\node[below] at (\x,0){\n};}
+\foreach \y in {0,2,4,6,8,10}{
+\draw[gray!25] (-.12,\y)--(3.15,\y);
+\node[left] at (-.12,\y){\y};}
+\draw[thick,rust] (0,8.96)--(1,5.73)--(2,4.43)--(3,4.11);
+\draw[thick,sea] (0,1.89)--(1,2.83)--(2,3.51)--(3,3.86);
+\foreach \x/\a/\b in {0/8.96/1.89,1/5.73/2.83,2/4.43/3.51,3/4.11/3.86}{
+\fill[rust] (\x,\a) circle(1.65pt);
+\fill[sea] (\x,\b) circle(1.65pt);}
+\node[rust] at (1.28,8.85){Reference};
+\node[sea] at (1.4,1.2){Held out};
+\node at (1.5,-1.75){Reference examples (log scale)};
+\end{tikzpicture}
+\end{document}

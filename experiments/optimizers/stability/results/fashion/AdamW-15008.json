@@ -1,0 +1,92 @@
+{
+  "config": {
+    "task": "fashion",
+    "arm": "AdamW",
+    "seed": 15008,
+    "epochs": 6,
+    "decay": 0.0001,
+    "rate": 0.0015,
+    "cap": 0.15,
+    "indices": [
+      4,
+      48
+    ],
+    "judge_size": 512,
+    "horizon": 3,
+    "reference_size": 128,
+    "batch": 512,
+    "split": 9103,
+    "code": {
+      "experiments\\optimizers\\stability\\benchmark_stability.py": "20966e02bbcb0adb92c96c9e2f2b387e104411175d5c4e2edaf9253f67e23ec3",
+      "src\\residual.py": "e9f4c61a37bf92e9db83194d3c145434508c78da080f3d1f541b9569d250e3db",
+      "src\\continuation.py": "1b00d3569631b4ed490f53164372a90753a8ef7012a2311eb9b8bed67a3cf498",
+      "src\\stability.py": "b5be86ecaba129603399b341e376af393d1cc8ab74f9b43506a408cb26625fb8",
+      "experiments\\optimizers\\temporal\\continuation.py": "e904dda95c0d3eca8be961bfdefd037e060ef92a30a382977d62307431532867",
+      "experiments\\optimizers\\temporal\\benchmark_temporal.py": "56667b3dab27c05d5534c37847b9a7d61abdc9bd74aee591698df445b0d8d2f6",
+      "experiments\\optimizers\\residual\\benchmark_residual.py": "07e8dbf2c2c03080245fcf50d35aea0ef0415cb53ea7f8e888f438c354a7eb7b",
+      "src\\symmetry.py": "020a72d8a20f0ec0e4d754694eaefab4751cfb09d9346c3745a98e878ea5e710",
+      "experiments\\optimizers\\symmetry\\benchmark.py": "8609b2e5739fc7db891f8ced55e4ffd556a7cf34446d4466c1cf8054c581b189",
+      "src\\orbital.py": "6357085b8d869f334faa98a0bbddb2606ccb2ea4025e92e7bd20cf57ee2333ea",
+      "experiments\\optimizers\\orbital\\training.py": "8ffa6bdde6901ce7b36c9372949a0bce4b7dabd0f734f95a9d16b1ea53404b08",
+      "experiments\\optimizers\\orbital\\records.py": "ad8635527e95d353d46308b23527dcad9f62bd4ffdf97326fd33d64180404a99",
+      "experiments\\optimizers\\exp1_magnetic.py": "f26492fe58829aec406178a04088dc6039e1b2d10448409b8df8571a3f361f0c",
+      "experiments\\optimizers\\exp2_symplectic_flaso.py": "4527347e7a9e65fee8cb6f8a5f5a7218ec60103b67a6b755dd30bc3e639ecbe8"
+    }
+  },
+  "hash": "7bd8e1b44dd8936505ec96147998a4549d9efac53ae603c371d6a68650a6abd1",
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.15.0+cu132",
+    "cuda": "13.2",
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "git": "f35025a6e1fbb5589e63eff563a290e8be80affa"
+  },
+  "metrics": {
+    "steps": 636,
+    "seconds": 2.6444425000809133,
+    "probe_seconds": 0.0,
+    "peak_bytes": 412425728,
+    "test_loss": 0.5614027496337891,
+    "test_acc": 0.7921
+  },
+  "trace": [
+    {
+      "epoch": 1,
+      "train_loss": 1.315386559874923,
+      "val_loss": 0.8537905578613281,
+      "val_acc": 0.6856666666666666
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.7518976236979167,
+      "val_loss": 0.6508785552978515,
+      "val_acc": 0.761
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.6400565275262903,
+      "val_loss": 0.5874116821289063,
+      "val_acc": 0.7801666666666667
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.5875131757171066,
+      "val_loss": 0.5553390528361003,
+      "val_acc": 0.7883333333333333
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.5570034687960589,
+      "val_loss": 0.5409251098632812,
+      "val_acc": 0.7961666666666667
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.5425208506760774,
+      "val_loss": 0.5312937622070313,
+      "val_acc": 0.7998333333333333
+    }
+  ],
+  "probes": []
+}

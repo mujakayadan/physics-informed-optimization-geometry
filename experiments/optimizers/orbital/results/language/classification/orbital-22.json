@@ -1,0 +1,136 @@
+{
+  "config": {
+    "url": "https://archive.ics.uci.edu/static/public/331/sentiment+labelled+sentences.zip",
+    "sha256": "afc26626d710899948693e1a61405dce197f57ffa719fa1130d346b4cc095343",
+    "size": 84188,
+    "offset": 1300,
+    "context": 32,
+    "batch": 64,
+    "epochs": 8,
+    "split_seed": 9103,
+    "task": "classification",
+    "phase": "evaluation",
+    "width": 64,
+    "heads": 4,
+    "vocab": 4471,
+    "lr": 0.002,
+    "decay": 0.01,
+    "sizes": [
+      2383,
+      298,
+      298
+    ],
+    "code": {
+      "experiments\\optimizers\\orbital\\language.py": "a004d9cc9fbd0140010da49ace2a9812afd8bc6e1e5a4118d5ae351bd2d12c6e",
+      "experiments\\optimizers\\orbital\\training.py": "8ffa6bdde6901ce7b36c9372949a0bce4b7dabd0f734f95a9d16b1ea53404b08",
+      "experiments\\optimizers\\orbital\\records.py": "ad8635527e95d353d46308b23527dcad9f62bd4ffdf97326fd33d64180404a99",
+      "src\\orbital.py": "6357085b8d869f334faa98a0bbddb2606ccb2ea4025e92e7bd20cf57ee2333ea"
+    },
+    "seed": 22,
+    "arm": "orbital",
+    "control": {
+      "center": "ema",
+      "ema": 0.95,
+      "strength": 0.25,
+      "schedule": "cosine",
+      "rho": 0.99,
+      "max_gain": 2.0,
+      "placement": "post",
+      "units": "normalized"
+    }
+  },
+  "hash": "42721f9fbb38c04547682100bcc723524b009bbc2e28fb1492c29031f8969328",
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.15.0+cu132",
+    "cuda": "13.2",
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "git": "44e8d57384b7405f3e0de9b8fa8a143f119cc190"
+  },
+  "metrics": {
+    "diverged": false,
+    "grad_evals": 304,
+    "total_sec": 4.072937800083309,
+    "sec_per_epoch": 0.5091172250104137,
+    "samples_per_sec": 4680.650905007697,
+    "state_bytes": 3863136,
+    "peak_bytes": 44705792,
+    "parameters": 321922,
+    "train_loss": 0.16579633951187134,
+    "val_loss": 0.6104959845542908,
+    "val_acc": 0.7751677632331848,
+    "best_acc": 0.7852349281311035,
+    "test_loss": 0.6816368103027344,
+    "test_acc": 0.7281879186630249,
+    "clean_train_acc": 0.9404112696647644,
+    "clean_train_loss": 0.16072820127010345,
+    "gap": 0.2122233510017395
+  },
+  "trace": [
+    {
+      "epoch": 1,
+      "seconds": 0.508920400054194,
+      "train_loss": 0.641559898853302,
+      "max_batch_loss": 0.70794677734375,
+      "val_loss": 0.5831323862075806,
+      "val_acc": 0.7046979665756226
+    },
+    {
+      "epoch": 2,
+      "seconds": 1.0234480000799522,
+      "train_loss": 0.5397910475730896,
+      "max_batch_loss": 0.6861886978149414,
+      "val_loss": 0.579473614692688,
+      "val_acc": 0.7281879186630249
+    },
+    {
+      "epoch": 3,
+      "seconds": 1.538014000048861,
+      "train_loss": 0.45456889271736145,
+      "max_batch_loss": 0.579573392868042,
+      "val_loss": 0.5099472999572754,
+      "val_acc": 0.744966447353363
+    },
+    {
+      "epoch": 4,
+      "seconds": 2.0253757999744266,
+      "train_loss": 0.3638257682323456,
+      "max_batch_loss": 0.508263349533081,
+      "val_loss": 0.519020140171051,
+      "val_acc": 0.7684563994407654
+    },
+    {
+      "epoch": 5,
+      "seconds": 2.5228348000673577,
+      "train_loss": 0.2873486578464508,
+      "max_batch_loss": 0.5406168699264526,
+      "val_loss": 0.5247350335121155,
+      "val_acc": 0.7852349281311035
+    },
+    {
+      "epoch": 6,
+      "seconds": 3.024345300043933,
+      "train_loss": 0.2258637547492981,
+      "max_batch_loss": 0.45092958211898804,
+      "val_loss": 0.5845863819122314,
+      "val_acc": 0.7751677632331848
+    },
+    {
+      "epoch": 7,
+      "seconds": 3.5226136000128463,
+      "train_loss": 0.1865902841091156,
+      "max_batch_loss": 0.31807559728622437,
+      "val_loss": 0.6042050123214722,
+      "val_acc": 0.7751677632331848
+    },
+    {
+      "epoch": 8,
+      "seconds": 4.072934000054374,
+      "train_loss": 0.16579633951187134,
+      "max_batch_loss": 0.3617044985294342,
+      "val_loss": 0.6104959845542908,
+      "val_acc": 0.7751677632331848
+    }
+  ]
+}

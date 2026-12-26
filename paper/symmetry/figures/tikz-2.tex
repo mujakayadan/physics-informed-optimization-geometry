@@ -1,0 +1,19 @@
+\documentclass[tikz,border=8pt,10pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\definecolor{ink}{HTML}{16344D}
+\definecolor{sea}{HTML}{007C78}
+\definecolor{rust}{HTML}{AC4924}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=0.028cm,font=\small\sffamily]
+\foreach \x/\lab/\num/\capN in {0/0.001/75/91,4/0.01/77/67,8/0.1/96/79}{
+\fill[sea] (\x,0) rectangle ++(1.12,\num);
+\fill[ink] (\x+1.24,0) rectangle ++(1.12,\capN);
+\node[above] at (\x+.56,\num){\num};
+\node[above] at (\x+1.80,\capN){\capN};
+\node[below] at (\x+1.18,0){Step \lab};}
+\draw[gray] (-.3,0)--(10.66,0);
+\node[text=sea] at (2.1,122){Unscaled};
+\node[text=ink] at (7.6,122){With scalar lapse};
+\end{tikzpicture}
+\end{document}

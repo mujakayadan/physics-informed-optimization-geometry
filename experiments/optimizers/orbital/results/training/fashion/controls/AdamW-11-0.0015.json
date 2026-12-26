@@ -1,0 +1,67 @@
+{
+  "config": {
+    "epochs": 3,
+    "lr": 0.0015,
+    "decay": 0.0001,
+    "offset": 500,
+    "task": "fashion",
+    "phase": "controls",
+    "arm": "AdamW",
+    "seed": 11,
+    "split_seed": 9103,
+    "batch": 512,
+    "control": {},
+    "code": {
+      "experiments\\optimizers\\orbital\\training.py": "8ffa6bdde6901ce7b36c9372949a0bce4b7dabd0f734f95a9d16b1ea53404b08",
+      "src\\orbital.py": "6357085b8d869f334faa98a0bbddb2606ccb2ea4025e92e7bd20cf57ee2333ea",
+      "src\\optimizers.py": "b5f194fecb0adf4798435206f28320f3ddc41964a30a78125950500b3e567dcc",
+      "experiments\\optimizers\\exp1_magnetic.py": "f26492fe58829aec406178a04088dc6039e1b2d10448409b8df8571a3f361f0c",
+      "experiments\\optimizers\\exp2_symplectic_flaso.py": "4527347e7a9e65fee8cb6f8a5f5a7218ec60103b67a6b755dd30bc3e639ecbe8"
+    }
+  },
+  "hash": "30d0d615e32013eccb3c97304479d5e57361ffaf79b51337ce725ef986640a3e",
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.15.0+cu132",
+    "cuda": "13.2",
+    "gpu": "NVIDIA GeForce RTX 5070",
+    "git": "44e8d57384b7405f3e0de9b8fa8a143f119cc190"
+  },
+  "metrics": {
+    "diverged": false,
+    "grad_evals": 318,
+    "total_sec": 1.2474132999777794,
+    "sec_per_epoch": 0.4158044333259265,
+    "peak_bytes": 380956672,
+    "state_bytes": 520320,
+    "samples_per_sec": 129868.74518885261,
+    "train_loss": 0.6523240243064032,
+    "val_loss": 0.6318401234944662,
+    "val_acc": 0.76,
+    "best_acc": 0.76
+  },
+  "trace": [
+    {
+      "epoch": 1,
+      "train_loss": 1.2895727420912848,
+      "val_loss": 0.7725999145507813,
+      "val_acc": 0.7211666666666666,
+      "seconds": 0.4242587999906391
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.7318548944614551,
+      "val_loss": 0.6715726979573567,
+      "val_acc": 0.7441666666666666,
+      "seconds": 0.8363742999499664
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.6523240243064032,
+      "val_loss": 0.6318401234944662,
+      "val_acc": 0.76,
+      "seconds": 1.2474124999716878
+    }
+  ]
+}

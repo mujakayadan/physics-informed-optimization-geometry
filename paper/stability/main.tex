@@ -1,0 +1,167 @@
+% !TEX program = pdflatex
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,xcolor}
+\usepackage[margin=0.92in]{geometry}
+\usepackage[colorlinks=true,citecolor=teal,urlcolor=teal,linkcolor=teal]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\title{Do Magnetic Residual Rotations Preserve Their Benefit Across Training Updates?}
+\author{Muja Kayadan}
+\date{December 25, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A rotation can preserve an optimizer's step length and minibatch loss derivative while changing the model's predictions. We test whether choosing between opposite rotations by their worst training gain at two future times identifies changes that help unseen examples. We compare 80 training runs and audit 420 decisions on two image classifiers. On CIFAR-10, 40 of 125 accepted turns helped at steps 3, 12 and 24, compared with 43 of 207 for single-time selection. The stricter rule found fewer persistent turns across 300 opportunities. Its mean final accuracy was 86.368\%, versus 86.313\% for AdamW and 86.689\% for gradient averaging.
+\end{abstract}
+
+\section{Introduction}
+An optimizer can move along a level set of the current minibatch while changing the losses of individual examples. This freedom matters only if we can predict which directions help other examples and how long the effect lasts. In our \href{https://mujakayadan.com/papers/continuation-aware-steering/}{paired continuation study}, forecasting three AdamW updates classified the sign of held-out gain correctly in 243 of 300 CIFAR-10 decisions. At twelve updates it classified 146 correctly.
+
+Here we ask whether a second scoring time filters out temporary gains. We construct a matched pair of clockwise and counterclockwise turns. A third option keeps the AdamW proposal. The policy accepts a turn only if both scores favor it. We count all opportunities, including abstentions, to avoid rewarding a policy solely for taking fewer chances.
+
+\section{Related work}
+AdamW separates weight decay from the adaptive gradient update \cite{loshchilov2017decoupled}. We apply the intervention to the full displacement. Our earlier work studies skew drift and smooth lapse functions \cite{kayadan2026physics}. We borrow the skew operator to define a plane and the lapse to control the angle. The resulting policy uses a Euclidean projection in parameter coordinates. Its stability criterion concerns measured loss at specified times.
+\newpage
+The Lookahead optimizer interpolates fast and slow weights \cite{zhang2019lookahead}. Reversible learning differentiates through training \cite{maclaurin2015gradient}. We directly compare finite continuations from three states. Sharpness-aware minimization considers a worst case over a parameter neighborhood \cite{foret2020sharpness}. Our minimum is over two observation times for a fixed candidate.
+
+\section{Matched rotations of a residual}
+For each selected ReLU channel, write $a$ for incoming affine parameters including bias and $b$ for outgoing weights. Scaling these by $e^z$ and $e^{-z}$ preserves the channel's contribution. Let $s=(a,-b)$ be the tangent. Let $v$ be the complete AdamW displacement, $g$ the main training gradient and $k$ a second training gradient. Define
+\begin{equation}
+ Q=\Pi_{\operatorname{span}\{s,g\}^{\perp}},\qquad r=Qv,\qquad
+ u=(I-\Pi_r)QJr .
+\end{equation}
+The skew map $J$ sends each coordinate pair $(x,y)$ to $(-y,x)$ and maps an unpaired coordinate to zero. If $u$ is nonzero, let $w=\|r\|u/\|u\|$. Then $w$ is perpendicular to $r$, has equal length, and lies in the residual plane.
+
+\subsection{A lapse for the angular step}
+At update $i$ of $T$, starting at zero, use
+\begin{equation}
+ c_i=0.075(1+\cos(\pi i/(T-1))),\qquad
+ t=\frac{c_i}{\sqrt{1+(\|k\|/\|g\|)^2}} .
+\end{equation}
+The relative gradient magnitude sets a dimensionless lapse per channel. This is a design choice. A larger auxiliary gradient reduces the angular step. The two candidate displacements are
+\begin{equation}
+ v_{\pm}=v-r+\frac{1-t^2}{1+t^2}r
+               \ \pm\ \frac{2t}{1+t^2}w .
+\end{equation}
+A single sign applies across all channels. Degenerate channels keep $v$. The coefficient squares sum to one. Since $v-r$ is orthogonal to the plane, each turn preserves $\|v\|$, $\langle g,v\rangle$ and $\langle s,v\rangle$. For either sign the squared cost of the intervention is
+\begin{equation}
+ \|v_{\pm}-v\|^2=\frac{4t^2}{1+t^2}\|r\|^2 .
+\end{equation}
+This identity matches the two directions at a given decision. It does not equate the total movement of policies that accept different numbers of turns.
+\newpage
+\section{Selection and its limits}
+For a direction $d$ in $\{0,+,-\}$, let $p_j(d)$ denote the training loss of the unmodified branch minus that of branch $d$ after $j$ further ordinary AdamW updates. Both use the same future inputs and a separate scoring batch. Branch 0 has gain zero. Choose a direction $d^*$ maximizing
+\begin{equation}
+ P(d)=\min\{p_3(d),p_{12}(d)\}.
+\end{equation}
+Keep the baseline if neither turn has strictly positive minimum gain. Break a positive tie in favor of the positive sign. Only the current decision is applied to the live state. All simulated optimizer states are discarded.
+
+\subsection{Conditional guarantee}
+Let $q_j$ be the corresponding held-out gains and $M(d)$ their minimum at the same two times. Suppose $|p_j(d)-q_j(d)|\le\epsilon$ for all directions and both times. Taking a minimum preserves this error bound. By optimality,
+\begin{equation}
+ M(d^*)\ge P(d^*)-\epsilon,\qquad
+ \max_d M(d)-M(d^*)\le 2\epsilon .
+\end{equation}
+In particular, a predicted minimum above $\epsilon$ ensures an improvement at both checks. To extend this conclusion to step 24 one also needs to cover drift. A sufficient condition is
+\begin{equation}
+ P(d^*)>\epsilon+\sum_{j=12}^{23}|q_{j+1}(d^*)-q_j(d^*)| .
+\end{equation}
+Lean verifies the geometric identities and selection bounds in real inner-product spaces and over real scores. The policy does not observe the error budget, so a positive predicted gain alone is insufficient.
+
+\section{Experiments}
+We use a ResNet9 on CIFAR-10 and a four-convolution Fashion-MNIST classifier. The selected interface is the first batch normalization and following convolution on CIFAR-10, and the ReLU classifier on Fashion. A seed-9103 permutation reserves 10\% of training data for validation. We pair seeds 15000 through 15009 across four methods and rotate execution order. No checkpoint is selected using test loss.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Setting & CIFAR-10 & Fashion-MNIST\\
+\midrule
+Training / validation & 45,000 / 5,000 & 54,000 / 6,000\\
+Epochs / updates & 15 / 1,320 & 6 / 636\\
+Initial learning rate / decay & 0.002 / 0.01 & 0.0015 / 0.0001\\
+Decisions per training run & 30 & 12\\
+\bottomrule
+\end{tabular}
+\caption{Training settings. Learning rates decay on an epoch cosine schedule.}
+\end{table}
+\newpage
+\subsection{Training and scoring batches}
+AdamW uses batch A with up to 512 rows. Averaging uses $0.8g+0.2k$ before accumulating moments throughout the model on every step. The two rotation policies use only A for moments. A separate batch B supplies $k$ at decision times. It contains 128 rows half a shuffled epoch away from A. The score uses 512 rows one third of an epoch away. At each decision these batches are disjoint from one another and from the next 24 main batches. Rows can recur elsewhere.
+
+At zero-based indices 4 and 48 of each epoch we copy the model, moments and buffers. Future branches see identical main batches and CIFAR augmentations. The short policy uses step 3 alone. The two-horizon policy scores steps 3 and 12. We audit all three alternatives on its trajectory using a distinct fixed validation slice of 1,024 examples for each index. The evaluation pass updates no model state and contributes nothing to selection.
+
+\subsection{Endpoints}
+A persistent selection must lower validation loss relative to abstention at all three checks (3, 12 and 24). The denominator includes every decision. We also report success among accepted turns. The short comparator in this audit makes its choice at exactly the same states. The expected random-sign rate averages the two possible signs at every opportunity. Final test accuracy uses separate training runs.
+
+We compute paired 95\% Student intervals over ten seed means. For CIFAR-10 we require positive lower limits against both short and random selection for persistence, and separately against both AdamW and averaging for final accuracy. We enumerate all 1,024 paired sign flips under sign symmetry. Fashion and other outcomes are descriptive.
+
+\section{Results}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/persistence.png}
+\caption{Persistent selections divided by all opportunities. Bars are 95\% intervals across seed means. Random sign is an expectation over both directions.}
+\end{figure}
+\newpage
+\subsection{More selective decisions}
+On CIFAR-10 the two-horizon rule found 40 persistent turns in 300 opportunities, versus 43 for short selection and an expected 43 for random signs. The paired difference from short selection was $-1.00$ percentage point ($[-3.53,1.53]$), and from random signs $-1.00$ point ($[-4.19,2.19]$). Both sign-flip tests gave $p=0.563$. The primary persistence criterion failed.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llrrrr}
+\toprule
+Task & Policy & Taken & Helped at 3 and 12 & All three & All three / taken\\
+\midrule
+CIFAR-10 & Short &207&95&43&20.8\%\\
+ & Two horizons &125&85&40&32.0\%\\
+Fashion & Short &91&45&22&24.2\%\\
+ & Two horizons &56&38&19&33.9\%\\
+\bottomrule
+\end{tabular}
+\caption{Pooled counts at the same visited states. There were 300 CIFAR-10 and 120 Fashion opportunities. A turn must beat the base strictly at every named check.}
+\end{table}
+
+The conditional rate improved as coverage fell. On CIFAR-10, the exploratory mean of within-seed differences in success per accepted turn was $+11.98$ points ($[5.75,18.20]$). The policies accept different subsets. This contrast cannot establish a benefit at equal coverage. Requiring gains above $10^{-6}$ instead of strict positivity left 39 versus 42 CIFAR-10 successes.
+
+\subsection{Beyond the scoring times}
+On CIFAR-10, the mean minimum validation gain across steps 3 and 12 rose from $-0.000570$ to $0.000134$ per opportunity, counting zero for abstention. The paired increase was $0.000704$ ($[0.000484,0.000924]$). At step 24, mean gain was $-0.000082$ for two horizons and $-0.000275$ for the short policy. The difference interval $[-0.000454,0.000840]$ spans zero.
+
+Among the 85 accepted turns helping at both early checks, 40 still helped at step 24. On Fashion the corresponding count was 19 of 38. A higher minimum gain inside the scoring window therefore coexisted with frequent losses of benefit outside it.
+
+\subsection{Numerical checks}
+Across the two tasks and both rotation arms, the maximum normalized slope discrepancy $|\langle g,v'-v\rangle|/(\|g\|\|v\|)$ was below $5\times10^{-6}$. Relative norm error stayed below $7\times10^{-6}$. Tiny gradients, residuals or projected axes trigger a zero turn. These measurements use realized floating-point changes at the interface.
+\newpage
+\subsection{Final test performance}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrrrrr}
+\toprule
+&\multicolumn{3}{c}{CIFAR-10}&\multicolumn{3}{c}{Fashion-MNIST}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method & Accuracy & Loss & Time & Accuracy & Loss & Time\\
+\midrule
+AdamW &86.313&.4023&19.70&79.808&.5464&2.81\\
+Averaging &86.689&.3874&24.78&80.016&.5422&4.01\\
+Short &86.342&.4027&24.46&79.821&.5454&3.37\\
+Two horizons &86.368&.4000&35.54&79.880&.5442&4.48\\
+\bottomrule
+\end{tabular}
+\caption{Ten seeds per cell. Accuracy in percent, cross-entropy and seconds including validation. Extra branch audits cost 17.84 and 1.96 seconds respectively and are excluded, as is final testing.}
+\end{table}
+
+The CIFAR-10 accuracy difference from AdamW was $+0.055$ points ($[-0.043,0.153]$, sign-flip $p=0.234$). Against averaging the difference was $-0.321$ points ($[-0.634,-0.008]$, $p=0.051$). The latter comparison is sensitive to inference method. Averaging achieved lower CIFAR-10 loss on all ten pairs. On Fashion the accuracy difference from AdamW was $+0.072$ points ($[0.008,0.136]$), and from averaging $-0.136$ points ($[-0.491,0.219]$).
+
+\section{Discussion and limitations}
+The policies jointly change direction and frequency of intervention. This comparison does not isolate the magnetic operator, the lapse or the advantage of abstaining. We used one interface per model and familiar splits. Repeated audits share examples. The intervals measure training-seed variation. Equal live update counts require unequal computation. We used one RTX 5070, PyTorch 2.15.0, CUDA 13.2, deterministic algorithms, BF16 training and TF32 disabled. The proof concerns exact arithmetic and assumes a bound on forecast error.
+
+\section{Conclusion}
+The two-horizon rule improved the fraction of accepted turns that remained helpful on CIFAR-10, while finding fewer such turns overall. Neither primary criterion was met. Gradient averaging had the highest mean final accuracy on both tasks.
+\begingroup
+\small
+\setlength{\parskip}{0pt}
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+\end{document}

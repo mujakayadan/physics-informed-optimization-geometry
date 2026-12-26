@@ -1,0 +1,28 @@
+\documentclass[tikz,border=8pt,10pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb}
+\definecolor{ink}{HTML}{16344D}
+\definecolor{sea}{HTML}{007C78}
+\definecolor{rust}{HTML}{AC4924}
+\begin{document}
+\begin{tikzpicture}[scale=1.13,>=stealth,font=\small]
+\fill[sea!8] (0,0) circle (1.5);
+\fill[rust!9] (2,0) circle (1.20416);
+\begin{scope}
+\clip (0,0) circle (1.5);
+\fill[sea!25] (2,0) circle (1.20416);
+\end{scope}
+\draw[sea] (0,0) circle (1.5);
+\draw[rust] (2,0) circle (1.20416);
+\draw[gray,dashed] (0,0)--(2,0);
+\draw[->,thick,ink] (0,0)--(1.2,.9);
+\draw[->,thick,ink] (2,0)--(1.2,.9);
+\draw[->,thick,ink,dashed] (2,0)--(1.2,-.9);
+\fill (0,0) circle (1.4pt) node[below left]{0};
+\fill (2,0) circle (1.4pt) node[right]{$r$};
+\fill (1.2,.9) circle (1.4pt) ;\draw[thin,gray] (1.2,.9)--(1.6,1.5) node[above,black]{$u$};
+\fill (1.2,-.9) circle (1.4pt) ;\draw[thin,gray] (1.2,-.9)--(1.6,-1.5) node[below,black]{mirror};
+\fill (1.5,0) circle (1.4pt) ;\draw[thin,gray] (1.5,0)--(.65,-.55) node[below,black]{shrink};
+\node[anchor=west,align=left,text width=5.1cm] at (3.65,0) {The shaded intersection contains the alternatives. Reflection preserves both distances. Radial contraction preserves length and uses less travel. The diagram is schematic.};
+\end{tikzpicture}
+\end{document}

@@ -5,3 +5,9 @@ public import CosmicLossGeometry.Symplectic
 public import CosmicLossGeometry.Gauge
 public import CosmicLossGeometry.Fermionic
 public import CosmicLossGeometry.FoliationPrecond
+public import CosmicLossGeometry.Orbital
+public import CosmicLossGeometry.Symmetry
+public import CosmicLossGeometry.Residual
+public import CosmicLossGeometry.Temporal
+public import CosmicLossGeometry.Continuation
+public import CosmicLossGeometry.Stability
